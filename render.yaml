@@ -1,0 +1,20 @@
+# Render Blueprint Configuration
+# This file tells Render how to deploy your portfolio automatically.
+# Learn more: https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: yanina-portfolio
+    runtime: node
+    region: ohio  # Choose the closest region to your audience
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # ⚠️ IMPORTANT: Set a custom admin password here BEFORE first deploy.
+      # You can also set this as a Secret File in Render dashboard for better security.
+      - key: ADMIN_PASSWORD
+        value: changeme
+      # The PORT variable is automatically set by Render
+      # Your app will be available at: https://yanina-portfolio.onrender.com

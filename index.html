@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yanina Diament — Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --bg: #faf9f7;
+            --surface: #ffffff;
+            --text: #1a1a2e;
+            --text-light: #6b7280;
+            --accent: #8b5cf6;
+            --accent-light: #ede9fe;
+            --accent-dark: #6d28d9;
+            --border: #e5e7eb;
+            --radius: 16px;
+            --radius-sm: 10px;
+            --shadow: 0 4px 20px rgba(0,0,0,.06);
+            --shadow-lg: 0 20px 60px rgba(0,0,0,.1);
+            --font: 'Inter', -apple-system, sans-serif;
+            --font-display: 'Playfair Display', serif;
+            --transition: 0.4s cubic-bezier(.22,1,.36,1);
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+        a { color: inherit; text-decoration: none; }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .section-label {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-size: .75rem; font-weight: 600; letter-spacing: .15em; text-transform: uppercase;
+            color: var(--accent); margin-bottom: 16px;
+        }
+        .section-label::before {
+            content: ''; display: block; width: 32px; height: 2px; background: var(--accent);
+        }
+        .section-title {
+            font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3rem);
+            line-height: 1.2; margin-bottom: 20px;
+        }
+        .section-sub {
+            font-size: 1.05rem; color: var(--text-light); max-width: 640px; line-height: 1.8;
+        }
+
+        .loader {
+            position: fixed; inset: 0; z-index: 9999;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--bg); transition: opacity .6s, visibility .6s;
+        }
+        .loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+        .loader-ring { width: 48px; height: 48px; border: 4px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .hero {
+            min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
+            position: relative; overflow: hidden; padding: 120px 0 80px;
+        }
+        .hero-bg {
+            position: absolute; inset: 0; z-index: -1;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        }
+        .hero-bg::after {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(circle at 30% 40%, rgba(139,92,246,.25) 0%, transparent 60%),
+                        radial-gradient(circle at 70% 60%, rgba(99,102,241,.15) 0%, transparent 50%);
+        }
+        .hero-particles { position: absolute; inset: 0; overflow: hidden; z-index: 0; }
+        .particle {
+            position: absolute; width: 4px; height: 4px;
+            background: rgba(255,255,255,.15); border-radius: 50%;
+            animation: float linear infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+        .hero-content { position: relative; z-index: 1; }
+        .hero-badge {
+            display: inline-block; padding: 6px 16px; border-radius: 100px;
+            background: rgba(139,92,246,.2); color: #c4b5fd; font-size: .82rem; font-weight: 500;
+            backdrop-filter: blur(4px); margin-bottom: 24px;
+            animation: fadeUp .8s .2s both;
+        }
+        .hero-name {
+            font-family: var(--font-display); font-size: clamp(3rem, 8vw, 5.5rem);
+            color: #fff; line-height: 1.1; margin-bottom: 8px;
+            animation: fadeUp .8s .3s both;
+        }
+        .hero-name span { display: block; }
+        .hero-title {
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem); color: #a78bfa; font-weight: 400;
+            margin-bottom: 32px; animation: fadeUp .8s .45s both;
+        }
+        .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; animation: fadeUp .8s .6s both; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 12px 28px; border-radius: 100px; font-weight: 600; font-size: .95rem;
+            transition: var(--transition); cursor: pointer; border: none;
+        }
+        .btn-primary {
+            background: var(--accent); color: #fff;
+            box-shadow: 0 4px 16px rgba(139,92,246,.35);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(139,92,246,.45); }
+        .btn-outline {
+            background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.25);
+        }
+        .btn-outline:hover { border-color: var(--accent); background: rgba(139,92,246,.1); }
+        .hero-scroll {
+            position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+            display: flex; flex-direction: column; align-items: center; gap: 8px;
+            color: rgba(255,255,255,.4); font-size: .75rem; letter-spacing: .1em;
+            animation: fadeUp .8s .8s both;
+        }
+        .scroll-mouse { width: 24px; height: 38px; border: 2px solid rgba(255,255,255,.3); border-radius: 12px; position: relative; }
+        .scroll-mouse::after {
+            content: ''; position: absolute; top: 6px; left: 50%; transform: translateX(-50%);
+            width: 3px; height: 8px; background: var(--accent); border-radius: 2px;
+            animation: scrollWheel 1.5s ease-in-out infinite;
+        }
+        @keyframes scrollWheel {
+            0%, 100% { transform: translateX(-50%) translateY(0); opacity: 1; }
+            50% { transform: translateX(-50%) translateY(8px); opacity: .3; }
+        }
+
+        section { padding: 100px 0; }
+        .section-header { margin-bottom: 64px; }
+
+        #about { background: var(--surface); }
+        .philosophy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+        .philosophy-text { font-size: 1.1rem; color: var(--text-light); }
+        .philosophy-text strong { color: var(--text); }
+        .philo-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; list-style: none; }
+        .philo-list li {
+            display: flex; align-items: center; gap: 10px;
+            padding: 12px 16px; background: var(--accent-light); border-radius: var(--radius-sm);
+            font-size: .9rem; font-weight: 500; color: var(--accent-dark);
+            transition: var(--transition);
+        }
+        .philo-list li:hover { transform: translateX(4px); }
+        .philo-list li::before { content: '✦'; font-size: .7rem; }
+        .experience-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+        .exp-tag {
+            padding: 6px 14px; border-radius: 100px; background: var(--bg);
+            font-size: .8rem; color: var(--text-light); border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+        .exp-tag:hover { border-color: var(--accent); color: var(--accent); }
+
+        .expertise-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+        .expertise-card {
+            padding: 24px; border-radius: var(--radius); background: var(--surface);
+            border: 1px solid var(--border); transition: var(--transition);
+            position: relative; overflow: hidden;
+        }
+        .expertise-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: var(--accent); transform: scaleX(0); transform-origin: left;
+            transition: var(--transition);
+        }
+        .expertise-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+        .expertise-card:hover::before { transform: scaleX(1); }
+        .expertise-card .icon { font-size: 1.6rem; margin-bottom: 12px; display: block; }
+        .expertise-card h3 { font-size: .95rem; font-weight: 600; margin-bottom: 4px; }
+        .expertise-card p { font-size: .82rem; color: var(--text-light); }
+
+        #projects { background: var(--surface); }
+        .projects-list { display: flex; flex-direction: column; gap: 80px; }
+        .project-card {
+            border-radius: var(--radius); overflow: hidden;
+            background: var(--bg); border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+        .project-card:hover { box-shadow: var(--shadow-lg); }
+        .project-header {
+            padding: 32px 40px; cursor: pointer; position: relative;
+            display: flex; flex-direction: column; justify-content: center;
+            min-height: 120px;
+        }
+        .project-number {
+            font-size: .75rem; font-weight: 600; color: var(--accent); letter-spacing: .1em;
+            margin-bottom: 8px;
+        }
+        .project-title {
+            font-family: var(--font-display); font-size: clamp(1.4rem, 3vw, 1.8rem);
+            padding-right: 48px; line-height: 1.3;
+            display: flex; align-items: center; min-height: 60px;
+        }
+        .project-toggle {
+            position: absolute; top: 50%; right: 40px; transform: translateY(-50%);
+            z-index: 2;
+            width: 36px; height: 36px; border-radius: 50%; border: none;
+            background: var(--accent-light); color: var(--accent); cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: var(--transition); font-size: 1.2rem;
+        }
+        .project-toggle:hover { background: var(--accent); color: #fff; }
+        .project-toggle.active { transform: translateY(-50%) rotate(45deg); background: var(--accent); color: #fff; }
+
+        .project-body { max-height: 0; overflow: hidden; transition: max-height .6s cubic-bezier(.22,1,.36,1); }
+        .project-body-inner { padding: 24px 40px 40px; }
+        .project-card.open .project-body { max-height: 5000px; }
+        .project-section { margin-bottom: 24px; }
+        .project-section h4 {
+            font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+            color: var(--accent); margin-bottom: 8px;
+        }
+        .project-section p, .project-section li { font-size: .95rem; color: var(--text-light); line-height: 1.8; }
+        .project-section ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+        .project-section ul li::before { content: '→ '; color: var(--accent); font-weight: 600; }
+        .tools-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+        .tool-badge {
+            padding: 4px 12px; border-radius: 100px; background: var(--accent-light);
+            color: var(--accent-dark); font-size: .78rem; font-weight: 500;
+        }
+
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-top: 20px; }
+        .gallery-item {
+            border-radius: var(--radius-sm); overflow: hidden; cursor: pointer;
+            position: relative; aspect-ratio: 4/3; background: var(--border);
+        }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
+        .gallery-item:hover img { transform: scale(1.05); }
+        .gallery-item .caption {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            padding: 12px; background: linear-gradient(transparent, rgba(0,0,0,.7));
+            color: #fff; font-size: .78rem; font-weight: 500; opacity: 0;
+            transition: var(--transition);
+        }
+        .gallery-item:hover .caption { opacity: 1; }
+
+        /* ── Lightbox (FIXED: caption always visible) ── */
+        .lightbox {
+            position: fixed; inset: 0; z-index: 9998;
+            background: rgba(0,0,0,.92); display: flex; align-items: center; justify-content: center;
+            opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s ease;
+            padding: 20px; cursor: pointer;
+        }
+        .lightbox.open { opacity: 1; visibility: visible; }
+        .lightbox-content {
+            position: relative; max-width: 90vw; max-height: 85vh;
+            display: flex; flex-direction: column; align-items: center; gap: 16px;
+            cursor: default;
+        }
+        .lightbox-content img {
+            max-width: 100%; max-height: 75vh; border-radius: var(--radius-sm);
+            box-shadow: 0 20px 60px rgba(0,0,0,.5);
+            transition: transform .4s cubic-bezier(.22,1,.36,1);
+            cursor: default;
+        }
+        .lightbox.open .lightbox-content img { animation: zoomIn .4s cubic-bezier(.22,1,.36,1) both; }
+        @keyframes zoomIn { from { transform: scale(.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .lightbox-caption {
+            color: rgba(255,255,255,.85); font-size: .9rem; text-align: center;
+            max-width: 700px; line-height: 1.6; padding: 0 16px;
+            opacity: 1; visibility: visible;
+        }
+        .lightbox-close {
+            position: absolute; top: -48px; right: 0;
+            width: 40px; height: 40px; border-radius: 50%; border: none;
+            background: rgba(255,255,255,.15); color: #fff; font-size: 1.3rem;
+            cursor: pointer; transition: var(--transition); display: flex;
+            align-items: center; justify-content: center;
+        }
+        .lightbox-close:hover { background: rgba(255,255,255,.25); transform: rotate(90deg); }
+
+        /* ── Competencies (FIXED: vertically centered) ── */
+        .competencies-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 12px;
+        }
+        .comp-item {
+            padding: 20px 16px; border-radius: var(--radius-sm);
+            background: var(--surface); border: 1px solid var(--border);
+            font-size: .88rem; font-weight: 500; text-align: center;
+            transition: var(--transition);
+            display: flex; align-items: center; justify-content: center;
+            min-height: 80px; height: 100%;
+        }
+        .comp-item:hover {
+            background: var(--accent); color: #fff; border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* ── Contact ── */
+        #contact {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #fff; position: relative; overflow: hidden;
+        }
+        #contact::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(circle at 30% 40%, rgba(139,92,246,.2) 0%, transparent 50%);
+        }
+        #contact .container { position: relative; z-index: 1; }
+        #contact .section-label { color: #a78bfa; }
+        #contact .section-label::before { background: #a78bfa; }
+        #contact .section-title { color: #fff; }
+        #contact .section-sub { color: rgba(255,255,255,.6); max-width: 600px; }
+        .contact-cards {
+            display: flex; gap: 24px; flex-wrap: wrap; justify-content: center;
+            margin-top: 48px;
+        }
+        .contact-card {
+            display: flex; align-items: center; gap: 16px;
+            padding: 24px 32px; border-radius: var(--radius);
+            background: rgba(255,255,255,.06); backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,.1);
+            transition: var(--transition); min-width: 280px;
+        }
+        .contact-card:hover {
+            background: rgba(255,255,255,.1);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0,0,0,.2);
+        }
+        .contact-card .icon {
+            font-size: 1.8rem; width: 48px; height: 48px;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(139,92,246,.2); border-radius: 12px;
+        }
+        .contact-card .info { display: flex; flex-direction: column; }
+        .contact-card .label { font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: #a78bfa; }
+        .contact-card .value { font-size: 1rem; font-weight: 500; color: #fff; word-break: break-all; }
+
+        footer {
+            padding: 60px 0; text-align: center;
+            border-top: 1px solid var(--border); color: var(--text-light);
+        }
+        footer .footer-name { font-family: var(--font-display); color: var(--text); font-size: 1.3rem; margin-bottom: 4px; }
+        footer .footer-title { font-size: .85rem; margin-bottom: 16px; }
+
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 16px 24px; display: flex; align-items: center; justify-content: center;
+            transition: var(--transition);
+        }
+        nav.scrolled {
+            background: rgba(255,255,255,.85); backdrop-filter: blur(20px);
+            box-shadow: 0 1px 10px rgba(0,0,0,.06);
+        }
+        .nav-inner { max-width: 1200px; width: 100%; display: flex; justify-content: space-between; align-items: center; }
+        .nav-logo { font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; }
+        .nav-links { display: flex; gap: 24px; list-style: none; }
+        .nav-links a {
+            font-size: .82rem; font-weight: 500; color: var(--text-light);
+            transition: var(--transition); position: relative;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -2px; left: 0; right: 0;
+            height: 2px; background: var(--accent); transform: scaleX(0);
+            transition: var(--transition);
+        }
+        .nav-links a:hover { color: var(--text); }
+        .nav-links a:hover::after { transform: scaleX(1); }
+        .nav-dark .nav-links a { color: rgba(255,255,255,.6); }
+        .nav-dark .nav-links a:hover { color: #fff; }
+        .nav-dark.scrolled .nav-links a { color: var(--text-light); }
+        .nav-dark.scrolled .nav-links a:hover { color: var(--text); }
+        .mobile-toggle {
+            display: none; background: none; border: none; font-size: 1.5rem;
+            cursor: pointer; color: var(--text); padding: 4px;
+        }
+
+        .reveal {
+            opacity: 0; transform: translateY(40px);
+            transition: opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1);
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .philosophy-grid { grid-template-columns: 1fr; gap: 40px; }
+            .philo-list { grid-template-columns: 1fr; }
+            .project-header { padding: 24px 24px 0; }
+            .project-body-inner { padding: 16px 24px 24px; }
+            .project-toggle { top: 50%; right: 24px; }
+            .project-title { padding-right: 40px; min-height: auto; }
+            .nav-links { display: none; }
+            .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--surface); padding: 16px 24px; box-shadow: var(--shadow); gap: 12px; }
+            .mobile-toggle { display: block; }
+            .hero { padding: 100px 0 60px; }
+            .expertise-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+            .competencies-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+            section { padding: 60px 0; }
+            .contact-cards { flex-direction: column; align-items: center; }
+            .contact-card { min-width: auto; width: 100%; }
+            .lightbox-content img { max-height: 60vh; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="loader" id="loader">
+    <div class="loader-ring"></div>
+</div>
+
+<nav id="navbar" class="nav-dark">
+    <div class="nav-inner">
+        <a href="#" class="nav-logo" style="color:#fff">YD</a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">☰</button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about">About</a></li>
+            <li><a href="#expertise">Expertise</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#competencies">Competencies</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- DATA WILL BE RENDERED BY JAVASCRIPT -->
+<section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-particles" id="particles"></div>
+    <div class="container hero-content">
+        <div class="hero-badge" id="heroBadge"></div>
+        <h1 class="hero-name">
+            <span id="heroFirstName"></span>
+            <span id="heroLastName"></span>
+        </h1>
+        <p class="hero-title" id="heroTitle"></p>
+        <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">View Projects ↓</a>
+            <a href="#about" class="btn btn-outline">About Me</a>
+        </div>
+    </div>
+    <div class="hero-scroll">
+        <div class="scroll-mouse"></div>
+        <span>Scroll</span>
+    </div>
+</section>
+
+<section id="about">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label" id="aboutLabel"></span>
+            <h2 class="section-title" id="aboutTitle"></h2>
+        </div>
+        <div class="philosophy-grid">
+            <div class="philosophy-text reveal" id="aboutText"></div>
+            <div class="reveal" id="aboutFocus"></div>
+        </div>
+    </div>
+</section>
+
+<section id="expertise">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label">Expertise</span>
+            <h2 class="section-title">Areas of Expertise</h2>
+        </div>
+        <div class="expertise-grid" id="expertiseGrid"></div>
+    </div>
+</section>
+
+<section id="projects">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label" id="projectsLabel"></span>
+            <h2 class="section-title" id="projectsTitle"></h2>
+            <p class="section-sub" id="projectsSub"></p>
+        </div>
+        <div class="projects-list" id="projectsList"></div>
+    </div>
+</section>
+
+<section id="competencies">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-label" id="compLabel"></span>
+            <h2 class="section-title" id="compTitle"></h2>
+            <p class="section-sub" id="compSub"></p>
+        </div>
+        <div class="competencies-grid" id="compGrid"></div>
+    </div>
+</section>
+
+<section id="contact">
+    <div class="container">
+        <div class="section-header reveal" style="text-align:center">
+            <span class="section-label" id="contactLabel" style="justify-content:center"></span>
+            <h2 class="section-title" id="contactTitle" style="text-align:center"></h2>
+            <p class="section-sub" id="contactSub" style="margin:0 auto"></p>
+        </div>
+        <div class="contact-cards reveal" id="contactCards"></div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-name" id="footerName"></div>
+        <div class="footer-title" id="footerTitle"></div>
+        <p style="font-size:.8rem" id="footerCopy"></p>
+    </div>
+</footer>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-content">
+        <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+        <img id="lightboxImg" src="" alt="">
+        <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+</div>
+
+<script>
+    const API_BASE = '';
+
+    // ── Load data from API ──
+    async function loadPortfolio() {
+        try {
+            const res = await fetch(`${API_BASE}/api/data`);
+            if (!res.ok) throw new Error('Failed to load');
+            const data = await res.json();
+            renderPortfolio(data);
+        } catch (e) {
+            // Fallback: try loading from a static script if available
+            console.error('Could not load from API, using fallback');
+        }
+    }
+
+    function renderPortfolio(d) {
+        // Hero
+        document.getElementById('heroBadge').textContent = d.hero.badge;
+        document.getElementById('heroFirstName').textContent = d.hero.firstName;
+        document.getElementById('heroLastName').textContent = d.hero.lastName;
+        document.getElementById('heroTitle').textContent = d.hero.title;
+
+        // About
+        document.getElementById('aboutLabel').textContent = d.about.sectionLabel;
+        document.getElementById('aboutTitle').textContent = d.about.sectionTitle;
+        document.getElementById('aboutText').innerHTML = d.about.paragraphs.map(p =>
+            `<p style="margin-bottom:16px">${p}</p>`
+        ).join('') + `<div class="experience-tags">${
+            d.about.experienceTags.map(t => `<span class="exp-tag">${t}</span>`).join('')
+        }</div>`;
+        document.getElementById('aboutFocus').innerHTML = `
+            <p style="font-size:.9rem;font-weight:600;color:var(--accent);margin-bottom:12px">${d.about.focusLabel}</p>
+            <ul class="philo-list">${d.about.focusAreas.map(a => `<li>${a}</li>`).join('')}</ul>
+        `;
+
+        // Expertise
+        document.getElementById('expertiseGrid').innerHTML = d.expertise.map(ex =>
+            `<div class="expertise-card reveal"><span class="icon">${ex.icon}</span><h3>${ex.title}</h3><p>${ex.description}</p></div>`
+        ).join('');
+
+        // Projects section header
+        document.getElementById('projectsLabel').textContent = d.projectsSection.label;
+        document.getElementById('projectsTitle').textContent = d.projectsSection.title;
+        document.getElementById('projectsSub').textContent = d.projectsSection.subtitle;
+
+        // Projects
+        document.getElementById('projectsList').innerHTML = d.projects.map((proj, idx) => `
+            <div class="project-card reveal" data-project="${idx + 1}">
+                <div class="project-header" onclick="toggleProject(this)">
+                    <div class="project-number">${proj.number}</div>
+                    <h3 class="project-title">${proj.title}</h3>
+                    <button class="project-toggle" aria-label="Toggle">+</button>
+                </div>
+                <div class="project-body">
+                    <div class="project-body-inner">
+                        <div class="project-section">
+                            <h4>Project Overview</h4>
+                            <p>${proj.overview}</p>
+                        </div>
+                        <div class="project-section">
+                            <h4>Role</h4>
+                            <ul>${proj.roleItems.map(r => `<li>${r}</li>`).join('')}</ul>
+                        </div>
+                        <div class="project-section">
+                            <h4>Key Contributions</h4>
+                            <ul>${proj.contributions.map(c => `<li>${c}</li>`).join('')}</ul>
+                        </div>
+                        <div class="project-section">
+                            <h4>Outcomes</h4>
+                            <ul>${proj.outcomes.map(o => `<li>${o}</li>`).join('')}</ul>
+                        </div>
+                        <div class="project-section">
+                            <h4>Tools & Technologies</h4>
+                            <div class="tools-wrap">${proj.tools.map(t => `<span class="tool-badge">${t}</span>`).join('')}</div>
+                        </div>
+                        <div class="project-section">
+                            <h4>${proj.samplesLabel}</h4>
+                            <p style="margin-bottom:12px;font-size:.9rem;color:var(--text-light)">${proj.samplesText}</p>
+                            <div class="gallery-grid">
+                                ${proj.images.map(img => `
+                                    <div class="gallery-item" onclick="openLightbox('${img.src}','${img.lightboxCaption.replace(/'/g,"\\'")}')">
+                                        <img src="${img.src}" loading="lazy" alt="${img.alt}">
+                                        <div class="caption">${img.caption}</div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+
+        // Competencies
+        document.getElementById('compLabel').textContent = d.competenciesSection.label;
+        document.getElementById('compTitle').textContent = d.competenciesSection.title;
+        document.getElementById('compSub').textContent = d.competenciesSection.subtitle;
+        document.getElementById('compGrid').innerHTML = d.competencies.map(c =>
+            `<div class="comp-item reveal">${c}</div>`
+        ).join('');
+
+        // Contact
+        document.getElementById('contactLabel').textContent = d.contact.sectionLabel;
+        document.getElementById('contactTitle').textContent = d.contact.title;
+        document.getElementById('contactSub').textContent = d.contact.subtitle;
+        document.getElementById('contactCards').innerHTML = `
+            <a href="mailto:${d.contact.email}" class="contact-card">
+                <div class="icon">✉️</div>
+                <div class="info">
+                    <span class="label">Email</span>
+                    <span class="value">${d.contact.email}</span>
+                </div>
+            </a>
+            <a href="https://wa.me/${d.contact.phone.replace(/[^0-9]/g,'')}" target="_blank" class="contact-card">
+                <div class="icon">📱</div>
+                <div class="info">
+                    <span class="label">Phone / WhatsApp</span>
+                    <span class="value">${d.contact.phone}</span>
+                </div>
+            </a>
+        `;
+
+        // Footer
+        document.getElementById('footerName').textContent = d.footer.name;
+        document.getElementById('footerTitle').textContent = d.footer.title;
+        document.getElementById('footerCopy').textContent = d.footer.copyright;
+
+        // Hide loader
+        document.getElementById('loader').classList.add('hidden');
+
+        // Init reveal observer after rendering
+        initRevealObserver();
+    }
+
+    // ── Particles ──
+    (function initParticles() {
+        const container = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.animationDuration = (8 + Math.random() * 20) + 's';
+            p.style.animationDelay = Math.random() * 10 + 's';
+            p.style.width = p.style.height = (2 + Math.random() * 4) + 'px';
+            container.appendChild(p);
+        }
+    })();
+
+    // ── Nav scroll ──
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+        const nav = document.getElementById('navbar');
+        const scrollY = window.scrollY;
+        if (scrollY > 80) {
+            nav.classList.add('scrolled');
+            nav.classList.remove('nav-dark');
+        } else {
+            nav.classList.remove('scrolled');
+            nav.classList.add('nav-dark');
+        }
+        lastScroll = scrollY;
+    });
+
+    // ── Mobile Nav ──
+    document.getElementById('mobileToggle').addEventListener('click', function() {
+        document.getElementById('navLinks').classList.toggle('open');
+        this.textContent = this.textContent === '☰' ? '✕' : '☰';
+    });
+    document.querySelectorAll('.nav-links a').forEach(a => {
+        a.addEventListener('click', () => {
+            document.getElementById('navLinks').classList.remove('open');
+        });
+    });
+
+    // ── Project Toggle ──
+    function toggleProject(header) {
+        const card = header.closest('.project-card');
+        const body = card.querySelector('.project-body');
+        const btn = card.querySelector('.project-toggle');
+
+        if (card.classList.contains('open')) {
+            body.style.maxHeight = body.scrollHeight + 'px';
+            requestAnimationFrame(() => { body.style.maxHeight = '0'; });
+            card.classList.remove('open');
+            btn.classList.remove('active');
+            btn.textContent = '+';
+        } else {
+            document.querySelectorAll('.project-card.open').forEach(c => {
+                if (c !== card) {
+                    c.querySelector('.project-toggle').textContent = '+';
+                    c.querySelector('.project-toggle').classList.remove('active');
+                    c.querySelector('.project-body').style.maxHeight = '0';
+                    c.classList.remove('open');
+                }
+            });
+            card.classList.add('open');
+            body.style.maxHeight = body.scrollHeight + 'px';
+            btn.classList.add('active');
+            btn.textContent = '+';
+        }
+    }
+
+    // ── Lightbox (FIXED: caption always visible) ──
+    function openLightbox(src, caption) {
+        const lb = document.getElementById('lightbox');
+        document.getElementById('lightboxImg').src = src;
+        document.getElementById('lightboxCaption').textContent = caption || '';
+        lb.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox(e) {
+        if (e && e.target !== e.currentTarget && !e.target.closest('.lightbox-close')) return;
+        document.getElementById('lightbox').classList.remove('open');
+        document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') closeLightbox();
+    });
+
+    // ── Reveal on scroll ──
+    function initRevealObserver() {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+
+    // ── Load everything ──
+    loadPortfolio();
+</script>
+</body>
+</html>

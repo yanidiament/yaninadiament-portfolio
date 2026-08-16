@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,420 +7,1157 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --bg: #0f0f17;
+            --surface: #16161f;
+            --surface-2: #1e1e2a;
+            --surface-3: #252535;
+            --border: rgba(255,255,255,.08);
+            --border-focus: rgba(139,92,246,.6);
+            --text: #f0f0f8;
+            --text-muted: #8b8ba0;
+            --text-light: #c4c4d4;
+            --accent: #8b5cf6;
+            --accent-2: #6366f1;
+            --accent-light: rgba(139,92,246,.12);
+            --accent-glow: rgba(139,92,246,.25);
+            --danger: #f43f5e;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --radius: 16px;
+            --radius-sm: 10px;
+            --radius-xs: 6px;
+            --shadow: 0 4px 24px rgba(0,0,0,.3);
+            --shadow-lg: 0 20px 60px rgba(0,0,0,.5);
+            --transition: .2s cubic-bezier(.22,1,.36,1);
+        }
+        html { scroll-behavior: smooth; }
         body {
             font-family: 'Inter', sans-serif;
-            background: #f0f0f5;
-            color: #1a1a2e;
+            background: var(--bg);
+            color: var(--text);
             line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
         }
-        .container { max-width: 1200px; margin: 0 auto; padding: 24px; }
 
-        /* ── Login ── */
+        /* ── Scrollbar ── */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(139,92,246,.4); border-radius: 4px; }
+
+        /* ── Login Screen ── */
         .login-screen {
             display: flex; align-items: center; justify-content: center;
-            min-height: 100vh; background: linear-gradient(135deg, #1a1a2e, #16213e);
+            min-height: 100vh;
+            background: radial-gradient(ellipse 80% 80% at 50% 50%, rgba(139,92,246,.12) 0%, transparent 70%), var(--bg);
         }
         .login-card {
-            background: #fff; border-radius: 16px; padding: 40px;
-            width: 100%; max-width: 400px; box-shadow: 0 20px 60px rgba(0,0,0,.2);
+            background: var(--surface); border-radius: 24px; padding: 48px 44px;
+            width: 100%; max-width: 420px;
+            border: 1px solid var(--border);
+            box-shadow: 0 0 0 1px rgba(139,92,246,.1), var(--shadow-lg);
         }
-        .login-card h1 { font-size: 1.5rem; margin-bottom: 8px; }
-        .login-card p { color: #6b7280; font-size: .9rem; margin-bottom: 24px; }
+        .login-logo {
+            width: 52px; height: 52px; border-radius: 16px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.4rem; margin-bottom: 24px;
+            box-shadow: 0 8px 24px var(--accent-glow);
+        }
+        .login-card h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; }
+        .login-card p { color: var(--text-muted); font-size: .9rem; margin-bottom: 32px; }
         .login-card input {
-            width: 100%; padding: 12px 16px; border: 2px solid #e5e7eb; border-radius: 10px;
-            font-size: 1rem; margin-bottom: 16px; transition: border-color .2s;
+            width: 100%; padding: 13px 16px; border: 1.5px solid var(--border);
+            border-radius: var(--radius-sm); font-size: .95rem; margin-bottom: 14px;
+            background: var(--surface-2); color: var(--text); font-family: inherit;
+            transition: border-color var(--transition);
         }
-        .login-card input:focus { outline: none; border-color: #8b5cf6; }
-        .login-card .error { color: #ef4444; font-size: .85rem; margin-bottom: 12px; display: none; }
-        .login-card .error.show { display: block; }
+        .login-card input:focus { outline: none; border-color: var(--accent); }
+        .login-error { color: var(--danger); font-size: .83rem; margin-bottom: 12px; display: none; }
+        .login-error.show { display: block; }
 
-        /* ── Header ── */
-        .admin-header {
+        /* ── Layout ── */
+        .app { display: flex; min-height: 100vh; }
+
+        /* ── Sidebar ── */
+        .sidebar {
+            width: 240px; flex-shrink: 0; background: var(--surface);
+            border-right: 1px solid var(--border); position: fixed; top: 0; left: 0;
+            height: 100vh; display: flex; flex-direction: column; z-index: 100;
+            transition: transform var(--transition);
+        }
+        .sidebar-brand {
+            padding: 24px 20px; border-bottom: 1px solid var(--border);
+            display: flex; align-items: center; gap: 12px;
+        }
+        .brand-icon {
+            width: 34px; height: 34px; border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            display: flex; align-items: center; justify-content: center; font-size: .9rem;
+            box-shadow: 0 4px 12px var(--accent-glow);
+        }
+        .brand-name { font-weight: 700; font-size: .95rem; }
+        .brand-sub { font-size: .72rem; color: var(--text-muted); }
+        .sidebar-nav { flex: 1; padding: 16px 12px; overflow-y: auto; }
+        .nav-group { margin-bottom: 24px; }
+        .nav-group-label {
+            font-size: .65rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+            color: var(--text-muted); padding: 0 8px; margin-bottom: 6px; display: block;
+        }
+        .nav-item {
+            display: flex; align-items: center; gap: 10px;
+            padding: 9px 10px; border-radius: var(--radius-sm); cursor: pointer;
+            font-size: .85rem; font-weight: 500; color: var(--text-light);
+            transition: var(--transition); text-decoration: none; border: none;
+            background: none; width: 100%; text-align: left;
+        }
+        .nav-item:hover { background: var(--accent-light); color: var(--text); }
+        .nav-item.active { background: var(--accent-light); color: #a78bfa; }
+        .nav-item .nav-icon { font-size: 1rem; width: 20px; text-align: center; flex-shrink: 0; }
+        .sidebar-footer {
+            padding: 16px 12px; border-top: 1px solid var(--border);
+        }
+
+        /* ── Main ── */
+        .main {
+            flex: 1; margin-left: 240px; padding: 32px;
+            max-width: calc(100vw - 240px);
+        }
+        .main-header {
             display: flex; justify-content: space-between; align-items: center;
-            padding: 16px 0; margin-bottom: 32px; border-bottom: 2px solid #e5e7eb;
+            margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--border);
         }
-        .admin-header h1 { font-size: 1.4rem; }
-        .admin-header .status { font-size: .8rem; color: #10b981; display: flex; align-items: center; gap: 6px; }
-        .admin-header .status::before { content: ''; width: 8px; height: 8px; background: #10b981; border-radius: 50%; display: block; }
+        .main-header h1 { font-size: 1.4rem; font-weight: 700; }
+        .main-header p { color: var(--text-muted); font-size: .85rem; margin-top: 3px; }
+        .status-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 6px 12px; background: rgba(16,185,129,.12); border-radius: 100px;
+            font-size: .78rem; font-weight: 600; color: var(--success);
+            border: 1px solid rgba(16,185,129,.2);
+        }
+        .status-badge::before { content: ''; width: 6px; height: 6px; background: var(--success); border-radius: 50%; }
+
+        /* ── Panels (tab content) ── */
+        .panel { display: none; }
+        .panel.active { display: block; }
+
+        /* ── Cards ── */
+        .card {
+            background: var(--surface); border-radius: var(--radius);
+            border: 1px solid var(--border); padding: 28px; margin-bottom: 20px;
+        }
+        .card-header {
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+        }
+        .card-title {
+            font-size: .95rem; font-weight: 700; display: flex; align-items: center; gap: 10px;
+        }
+        .card-title-icon {
+            width: 30px; height: 30px; border-radius: 8px; background: var(--accent-light);
+            display: flex; align-items: center; justify-content: center; font-size: .85rem;
+        }
+
+        /* ── Form ── */
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .form-group { margin-bottom: 14px; }
+        .form-group:last-child { margin-bottom: 0; }
+        label {
+            display: block; font-size: .75rem; font-weight: 600; margin-bottom: 6px;
+            color: var(--text-muted); text-transform: uppercase; letter-spacing: .08em;
+        }
+        input[type="text"], input[type="email"], textarea, select {
+            width: 100%; padding: 11px 14px; border: 1.5px solid var(--border);
+            border-radius: var(--radius-sm); font-size: .88rem; font-family: inherit;
+            background: var(--surface-2); color: var(--text);
+            transition: border-color var(--transition), box-shadow var(--transition);
+        }
+        input[type="text"]:focus, input[type="email"]:focus, textarea:focus, select:focus {
+            outline: none; border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-light);
+        }
+        textarea { min-height: 80px; resize: vertical; line-height: 1.6; }
+        select { cursor: pointer; }
+        .hint { font-size: .72rem; color: var(--text-muted); margin-top: 5px; line-height: 1.5; }
+
+        /* ── Buttons ── */
         .btn {
-            padding: 10px 20px; border-radius: 10px; font-weight: 600; font-size: .9rem;
-            border: none; cursor: pointer; transition: .2s;
+            display: inline-flex; align-items: center; gap: 7px; padding: 10px 20px;
+            border-radius: var(--radius-sm); font-weight: 600; font-size: .84rem;
+            border: none; cursor: pointer; transition: var(--transition); font-family: inherit;
+            letter-spacing: .01em;
         }
-        .btn-primary { background: #8b5cf6; color: #fff; }
-        .btn-primary:hover { background: #7c3aed; }
-        .btn-danger { background: #ef4444; color: #fff; }
-        .btn-danger:hover { background: #dc2626; }
-        .btn-outline { background: transparent; border: 2px solid #e5e7eb; }
-        .btn-outline:hover { border-color: #8b5cf6; }
-        .btn-sm { padding: 6px 14px; font-size: .8rem; }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: #fff; box-shadow: 0 4px 16px var(--accent-glow);
+        }
+        .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 24px var(--accent-glow); }
+        .btn-secondary {
+            background: var(--surface-3); color: var(--text-light);
+            border: 1px solid var(--border);
+        }
+        .btn-secondary:hover { background: var(--surface-2); color: var(--text); border-color: rgba(255,255,255,.15); }
+        .btn-danger { background: rgba(244,63,94,.12); color: var(--danger); border: 1px solid rgba(244,63,94,.25); }
+        .btn-danger:hover { background: rgba(244,63,94,.2); }
+        .btn-success { background: rgba(16,185,129,.12); color: var(--success); border: 1px solid rgba(16,185,129,.25); }
+        .btn-success:hover { background: rgba(16,185,129,.2); }
+        .btn-sm { padding: 7px 14px; font-size: .78rem; }
+        .btn-xs { padding: 4px 10px; font-size: .73rem; border-radius: 6px; }
+        .btn-icon {
+            width: 30px; height: 30px; padding: 0; justify-content: center;
+            border-radius: 8px; font-size: .85rem;
+        }
+        .btn-icon-sm { width: 26px; height: 26px; font-size: .75rem; border-radius: 6px; }
 
-        /* ── Sections ── */
-        .admin-section {
-            background: #fff; border-radius: 16px; padding: 32px;
-            margin-bottom: 24px; box-shadow: 0 2px 12px rgba(0,0,0,.04);
+        /* ── List tags (comma-separated arrays) ── */
+        .tags-input-area {
+            border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+            background: var(--surface-2); padding: 8px 10px;
+            display: flex; flex-wrap: wrap; gap: 6px; cursor: text;
+            min-height: 44px; transition: border-color var(--transition), box-shadow var(--transition);
         }
-        .admin-section h2 {
-            font-size: 1.1rem; margin-bottom: 20px; padding-bottom: 12px;
-            border-bottom: 1px solid #f3f4f6; color: #8b5cf6;
+        .tags-input-area:focus-within {
+            border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light);
         }
-
-        .form-group { margin-bottom: 16px; }
-        .form-group label { display: block; font-size: .8rem; font-weight: 600; margin-bottom: 6px; color: #374151; }
-        .form-group input, .form-group textarea, .form-group select {
-            width: 100%; padding: 10px 14px; border: 2px solid #e5e7eb; border-radius: 8px;
-            font-size: .9rem; font-family: inherit; transition: border-color .2s;
+        .tag-pill {
+            display: inline-flex; align-items: center; gap: 5px;
+            padding: 3px 10px; background: var(--accent-light); border-radius: 100px;
+            font-size: .78rem; font-weight: 500; color: #a78bfa;
+            border: 1px solid rgba(139,92,246,.2);
         }
-        .form-group input:focus, .form-group textarea:focus { outline: none; border-color: #8b5cf6; }
-        .form-group textarea { min-height: 80px; resize: vertical; }
-        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-
-        .list-editor { display: flex; flex-direction: column; gap: 8px; }
-        .list-item {
-            display: flex; gap: 8px; align-items: center;
+        .tag-pill button {
+            background: none; border: none; cursor: pointer; color: inherit;
+            font-size: .65rem; display: flex; opacity: .6; padding: 0;
+            transition: opacity var(--transition);
         }
-        .list-item input { flex: 1; }
+        .tag-pill button:hover { opacity: 1; }
+        .tags-text-input {
+            border: none; background: none; color: var(--text); font-size: .85rem;
+            font-family: inherit; outline: none; min-width: 120px; flex: 1;
+            padding: 2px 4px;
+        }
 
         /* ── Projects ── */
-        .project-editor {
-            background: #f9fafb; border-radius: 12px; padding: 24px;
-            margin-bottom: 16px; border: 1px solid #e5e7eb;
+        .projects-panel-header {
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 20px;
         }
-        .project-editor h3 { font-size: .95rem; margin-bottom: 16px; color: #374151; }
+        .project-block {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: var(--radius); margin-bottom: 16px; overflow: hidden;
+            transition: border-color var(--transition);
+        }
+        .project-block:hover { border-color: rgba(139,92,246,.2); }
+        .project-block-header {
+            display: flex; align-items: center; gap: 12px;
+            padding: 18px 20px; cursor: pointer;
+            border-bottom: 1px solid transparent;
+            transition: background var(--transition), border-color var(--transition);
+        }
+        .project-block-header:hover { background: rgba(255,255,255,.02); }
+        .project-block.pb-open .project-block-header { border-bottom-color: var(--border); }
+        .project-block-icon {
+            width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+            background: var(--accent-light); display: flex; align-items: center;
+            justify-content: center; font-size: .8rem; font-weight: 700; color: #a78bfa;
+        }
+        .project-block-title { flex: 1; }
+        .project-block-title strong { font-size: .92rem; font-weight: 600; display: block; }
+        .project-block-title span { font-size: .78rem; color: var(--text-muted); }
+        .project-block-actions { display: flex; gap: 6px; align-items: center; }
+        .project-block-body { display: none; padding: 20px; }
+        .project-block.pb-open .project-block-body { display: block; }
 
-        /* ── Images ── */
-        .image-grid {
-            display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-            gap: 12px; margin-top: 12px;
+        /* ── Custom sections ── */
+        .custom-sections-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+        .custom-section-item {
+            background: var(--surface-2); border: 1px solid var(--border);
+            border-radius: var(--radius-sm); padding: 14px 16px;
         }
-        .image-card {
-            border-radius: 8px; overflow: hidden; border: 2px solid #e5e7eb;
-            position: relative; background: #f3f4f6;
+        .custom-section-header {
+            display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
         }
-        .image-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
-        .image-card .img-info { padding: 8px; font-size: .75rem; }
-        .image-card .img-name { font-weight: 600; color: #374151; word-break: break-all; }
-        .image-card .img-del {
-            position: absolute; top: 4px; right: 4px;
-            width: 24px; height: 24px; border-radius: 50%; border: none;
-            background: rgba(239,68,68,.85); color: #fff; font-size: .7rem;
+        .custom-section-header .section-label-input {
+            flex: 1; padding: 7px 10px; border: 1.5px solid var(--border);
+            border-radius: var(--radius-xs); background: var(--surface-3);
+            color: var(--text); font-size: .85rem; font-family: inherit; font-weight: 600;
+        }
+        .custom-section-header .section-label-input:focus {
+            outline: none; border-color: var(--accent);
+        }
+        .section-type-badge {
+            padding: 3px 10px; border-radius: 100px; font-size: .7rem; font-weight: 600;
+            cursor: pointer; border: 1px solid; transition: var(--transition);
+        }
+        .type-paragraph { background: rgba(99,102,241,.12); color: #818cf8; border-color: rgba(99,102,241,.25); }
+        .type-list { background: rgba(16,185,129,.1); color: #34d399; border-color: rgba(16,185,129,.2); }
+        .list-items-area { display: flex; flex-direction: column; gap: 6px; }
+        .list-item-row { display: flex; gap: 6px; align-items: center; }
+        .list-item-row input {
+            flex: 1; padding: 7px 10px; border: 1.5px solid var(--border);
+            border-radius: var(--radius-xs); background: var(--surface-3);
+            color: var(--text); font-size: .83rem; font-family: inherit;
+            margin-bottom: 0;
+        }
+        .list-item-row input:focus { outline: none; border-color: var(--accent); }
+
+        /* ── Images per project ── */
+        .project-images-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+        .proj-image-item {
+            background: var(--surface-2); border: 1px solid var(--border);
+            border-radius: var(--radius-sm); padding: 14px;
+            display: flex; gap: 14px; align-items: flex-start;
+        }
+        .proj-image-preview {
+            width: 80px; height: 60px; border-radius: 8px; object-fit: cover;
+            background: var(--surface-3); flex-shrink: 0; display: flex;
+            align-items: center; justify-content: center; color: var(--text-muted);
+            font-size: .75rem; text-align: center;
+        }
+        .proj-image-preview img {
+            width: 100%; height: 100%; object-fit: cover; border-radius: 8px;
+        }
+        .proj-image-fields { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+        .proj-image-fields input, .proj-image-fields textarea {
+            padding: 7px 10px; border: 1.5px solid var(--border);
+            border-radius: var(--radius-xs); background: var(--surface-3);
+            color: var(--text); font-size: .8rem; font-family: inherit; margin-bottom: 0;
+        }
+        .proj-image-fields input:focus, .proj-image-fields textarea:focus {
+            outline: none; border-color: var(--accent);
+        }
+        .proj-image-fields textarea { min-height: 50px; resize: vertical; }
+        .proj-img-upload-row { display: flex; gap: 8px; align-items: center; }
+        .file-input-hidden { display: none; }
+
+        /* ── Image Library ── */
+        .img-library-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 12px; margin-top: 16px;
+        }
+        .img-library-card {
+            border-radius: var(--radius-sm); overflow: hidden; border: 1.5px solid var(--border);
+            background: var(--surface-2); position: relative; transition: var(--transition);
+        }
+        .img-library-card:hover { border-color: rgba(139,92,246,.3); }
+        .img-library-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+        .img-library-info { padding: 8px 10px; }
+        .img-library-name { font-size: .72rem; font-weight: 600; color: var(--text-light); word-break: break-all; }
+        .img-library-size { font-size: .68rem; color: var(--text-muted); margin-top: 2px; }
+        .img-delete-btn {
+            position: absolute; top: 5px; right: 5px;
+            width: 22px; height: 22px; border-radius: 50%; border: none;
+            background: rgba(244,63,94,.8); color: #fff; font-size: .65rem;
             cursor: pointer; display: flex; align-items: center; justify-content: center;
-            opacity: 0; transition: .2s;
+            opacity: 0; transition: var(--transition);
         }
-        .image-card:hover .img-del { opacity: 1; }
+        .img-library-card:hover .img-delete-btn { opacity: 1; }
+        .upload-zone {
+            border: 2px dashed var(--border); border-radius: var(--radius-sm);
+            padding: 28px; text-align: center; cursor: pointer;
+            transition: var(--transition); background: var(--surface-2);
+        }
+        .upload-zone:hover { border-color: var(--accent); background: var(--accent-light); }
+        .upload-zone.drag-over { border-color: var(--accent); background: var(--accent-light); }
+        .upload-zone-icon { font-size: 2rem; margin-bottom: 10px; display: block; }
+        .upload-zone p { font-size: .85rem; color: var(--text-muted); }
+        .upload-zone strong { color: var(--accent); }
 
-        .image-caption-edit { margin-top: 8px; }
-        .image-caption-edit textarea {
-            width: 100%; padding: 6px 8px; border: 1px solid #e5e7eb; border-radius: 6px;
-            font-size: .75rem; min-height: 40px; resize: vertical; font-family: inherit;
+        /* ── Order arrows ── */
+        .order-btn {
+            width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--border);
+            background: var(--surface-3); color: var(--text-muted); cursor: pointer;
+            display: flex; align-items: center; justify-content: center; font-size: .8rem;
+            transition: var(--transition);
         }
+        .order-btn:hover { background: var(--accent-light); color: var(--accent); border-color: rgba(139,92,246,.3); }
+
+        /* ── Divider ── */
+        .divider { height: 1px; background: var(--border); margin: 20px 0; }
 
         /* ── Toast ── */
         .toast {
-            position: fixed; bottom: 24px; right: 24px;
-            padding: 14px 24px; border-radius: 10px; font-weight: 600; font-size: .9rem;
-            transform: translateY(100px); opacity: 0; transition: .3s;
-            z-index: 9999;
+            position: fixed; bottom: 28px; right: 28px; z-index: 9999;
+            padding: 14px 22px; border-radius: var(--radius-sm); font-weight: 600; font-size: .88rem;
+            transform: translateY(120px); opacity: 0; transition: .35s cubic-bezier(.22,1,.36,1);
+            display: flex; align-items: center; gap: 10px;
+            box-shadow: 0 8px 32px rgba(0,0,0,.4);
         }
         .toast.show { transform: translateY(0); opacity: 1; }
-        .toast.success { background: #10b981; color: #fff; }
-        .toast.error { background: #ef4444; color: #fff; }
+        .toast.success { background: #065f46; color: #a7f3d0; border: 1px solid #059669; }
+        .toast.error { background: #7f1d1d; color: #fca5a5; border: 1px solid #dc2626; }
 
-        @media (max-width: 768px) {
-            .form-row { grid-template-columns: 1fr; }
-            .container { padding: 12px; }
-            .admin-section { padding: 20px; }
+        /* ── Sticky save bar ── */
+        .save-bar {
+            position: sticky; bottom: 0; background: linear-gradient(transparent, var(--bg) 40%);
+            padding: 24px 0 16px; text-align: right; pointer-events: none;
+        }
+        .save-bar .btn { pointer-events: auto; }
+        .save-btn {
+            padding: 13px 32px; font-size: .95rem;
+            box-shadow: 0 8px 32px rgba(139,92,246,.4);
+        }
+
+        /* ── Responsivo ── */
+        @media (max-width: 900px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.open { transform: translateX(0); }
+            .main { margin-left: 0; max-width: 100%; }
+            .form-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
-<!-- Login Screen -->
+<!-- ── Login Screen ── -->
 <div class="login-screen" id="loginScreen">
     <div class="login-card">
-        <h1>🔐 Admin Access</h1>
-        <p>Enter your password to edit the portfolio content.</p>
-        <div class="error" id="loginError">Incorrect password</div>
-        <input type="password" id="passwordInput" placeholder="Enter password" autofocus>
-        <button class="btn btn-primary" style="width:100%" onclick="login()">Login</button>
+        <div class="login-logo">✦</div>
+        <h1>Panel de administración</h1>
+        <p>Ingresá tu contraseña para editar el portfolio.</p>
+        <div class="login-error" id="loginError">Contraseña incorrecta</div>
+        <input type="password" id="passwordInput" placeholder="Contraseña" autofocus>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;padding:13px" onclick="login()">
+            Ingresar →
+        </button>
     </div>
 </div>
 
-<!-- Admin Panel -->
-<div id="adminPanel" style="display:none">
-    <div class="container">
-        <div class="admin-header">
+<!-- ── Admin App ── -->
+<div class="app" id="adminApp" style="display:none">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">✦</div>
             <div>
-                <h1>📝 Portfolio Editor</h1>
-                <div class="status">Connected</div>
-            </div>
-            <button class="btn btn-danger btn-sm" onclick="logout()">Logout</button>
-        </div>
-
-        <!-- Hero Section -->
-        <div class="admin-section" id="section-hero">
-            <h2>Hero</h2>
-            <div class="form-row">
-                <div class="form-group">
-                    <label>Badge</label>
-                    <input type="text" id="hero-badge" data-path="hero.badge">
-                </div>
-            </div>
-            <div class="form-row">
-                <div class="form-group">
-                    <label>First Name</label>
-                    <input type="text" id="hero-firstName" data-path="hero.firstName">
-                </div>
-                <div class="form-group">
-                    <label>Last Name</label>
-                    <input type="text" id="hero-lastName" data-path="hero.lastName">
-                </div>
-            </div>
-            <div class="form-group">
-                <label>Title</label>
-                <input type="text" id="hero-title" data-path="hero.title">
+                <div class="brand-name">Portfolio Editor</div>
+                <div class="brand-sub">Panel de administración</div>
             </div>
         </div>
-
-        <!-- About Section -->
-        <div class="admin-section">
-            <h2>About</h2>
-            <div class="form-row">
-                <div class="form-group">
-                    <label>Section Label</label>
-                    <input type="text" id="about-label" data-path="about.sectionLabel">
-                </div>
-                <div class="form-group">
-                    <label>Section Title</label>
-                    <input type="text" id="about-title" data-path="about.sectionTitle">
-                </div>
+        <nav class="sidebar-nav">
+            <div class="nav-group">
+                <span class="nav-group-label">Contenido</span>
+                <button class="nav-item active" onclick="switchPanel('hero')">
+                    <span class="nav-icon">🏠</span> Hero
+                </button>
+                <button class="nav-item" onclick="switchPanel('about')">
+                    <span class="nav-icon">👤</span> Sobre mí
+                </button>
+                <button class="nav-item" onclick="switchPanel('expertise')">
+                    <span class="nav-icon">⭐</span> Expertise
+                </button>
+                <button class="nav-item" onclick="switchPanel('projects')">
+                    <span class="nav-icon">📁</span> Proyectos
+                </button>
+                <button class="nav-item" onclick="switchPanel('competencies')">
+                    <span class="nav-icon">✅</span> Competencias
+                </button>
+                <button class="nav-item" onclick="switchPanel('contact')">
+                    <span class="nav-icon">✉️</span> Contacto
+                </button>
+                <button class="nav-item" onclick="switchPanel('footer')">
+                    <span class="nav-icon">📄</span> Footer
+                </button>
             </div>
-            <div class="form-group">
-                <label>Paragraphs (one per line)</label>
-                <textarea id="about-paragraphs" data-path="about.paragraphs" rows="5"></textarea>
+            <div class="nav-group">
+                <span class="nav-group-label">Media</span>
+                <button class="nav-item" onclick="switchPanel('images')">
+                    <span class="nav-icon">🖼️</span> Librería de imágenes
+                </button>
             </div>
-            <div class="form-group">
-                <label>Focus Label</label>
-                <input type="text" id="about-focusLabel" data-path="about.focusLabel">
-            </div>
-            <div class="form-group">
-                <label>Focus Areas (one per line)</label>
-                <textarea id="about-focusAreas" data-path="about.focusAreas" rows="4"></textarea>
-            </div>
-            <div class="form-group">
-                <label>Experience Tags (one per line)</label>
-                <textarea id="about-experienceTags" data-path="about.experienceTags" rows="3"></textarea>
-            </div>
-        </div>
-
-        <!-- Contact Section -->
-        <div class="admin-section">
-            <h2>Contact</h2>
-            <div class="form-row">
-                <div class="form-group">
-                    <label>Email</label>
-                    <input type="email" id="contact-email" data-path="contact.email">
-                </div>
-                <div class="form-group">
-                    <label>Phone</label>
-                    <input type="text" id="contact-phone" data-path="contact.phone">
-                </div>
-            </div>
-            <div class="form-row">
-                <div class="form-group">
-                    <label>Section Label</label>
-                    <input type="text" id="contact-label" data-path="contact.sectionLabel">
-                </div>
-                <div class="form-group">
-                    <label>Title</label>
-                    <input type="text" id="contact-title" data-path="contact.title">
-                </div>
-            </div>
-            <div class="form-group">
-                <label>Subtitle</label>
-                <textarea id="contact-subtitle" data-path="contact.subtitle" rows="2"></textarea>
-            </div>
-        </div>
-
-        <!-- Footer -->
-        <div class="admin-section">
-            <h2>Footer</h2>
-            <div class="form-row">
-                <div class="form-group">
-                    <label>Name</label>
-                    <input type="text" id="footer-name" data-path="footer.name">
-                </div>
-                <div class="form-group">
-                    <label>Title</label>
-                    <input type="text" id="footer-title" data-path="footer.title">
-                </div>
-            </div>
-            <div class="form-group">
-                <label>Copyright</label>
-                <input type="text" id="footer-copyright" data-path="footer.copyright">
-            </div>
-        </div>
-
-        <!-- Image Manager -->
-        <div class="admin-section">
-            <h2>Image Manager</h2>
-            <p style="color:#6b7280;font-size:.85rem;margin-bottom:16px">
-                Upload new images or delete existing ones. After uploading, update the image references in the projects below.
-            </p>
-            <div class="form-group">
-                <label>Upload New Image</label>
-                <input type="file" id="imageUpload" accept="image/*">
-                <button class="btn btn-primary btn-sm" style="margin-top:8px" onclick="uploadImage()">Upload</button>
-            </div>
-            <div class="image-grid" id="imageGrid"></div>
-        </div>
-
-        <!-- Projects -->
-        <div class="admin-section">
-            <h2>Projects</h2>
-            <div id="projectsContainer"></div>
-        </div>
-
-        <!-- Save Button -->
-        <div style="position:sticky;bottom:24px;text-align:right;padding:16px 0">
-            <button class="btn btn-primary" style="font-size:1.05rem;padding:14px 32px;box-shadow:0 4px 20px rgba(139,92,246,.35)" onclick="saveAll()">
-                💾 Save All Changes
+        </nav>
+        <div class="sidebar-footer">
+            <button class="btn btn-danger btn-sm" style="width:100%;justify-content:center" onclick="logout()">
+                Cerrar sesión
             </button>
         </div>
-    </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main" id="mainContent">
+        <div class="main-header">
+            <div>
+                <h1 id="panelTitle">Hero</h1>
+                <p id="panelDesc">Editá el encabezado principal del portfolio</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px">
+                <span class="status-badge">Conectado</span>
+                <a href="/" target="_blank" class="btn btn-secondary btn-sm">Ver portfolio ↗</a>
+            </div>
+        </div>
+
+        <!-- Hero Panel -->
+        <div id="panel-hero" class="panel active">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"><div class="card-title-icon">🏠</div> Sección Hero</div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Nombre</label>
+                        <input type="text" id="hero-firstName" placeholder="Tu nombre">
+                    </div>
+                    <div class="form-group">
+                        <label>Apellido</label>
+                        <input type="text" id="hero-lastName" placeholder="Tu apellido">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Título / subtítulo</label>
+                    <input type="text" id="hero-title" placeholder="Tu título profesional">
+                </div>
+                <div class="form-group">
+                    <label>Badge (texto pequeño arriba del nombre)</label>
+                    <input type="text" id="hero-badge" placeholder="✦ Especialidad · Otra especialidad">
+                </div>
+            </div>
+            <div class="save-bar"><button class="btn btn-primary save-btn" onclick="saveAll()">💾 Guardar cambios</button></div>
+        </div>
+
+        <!-- About Panel -->
+        <div id="panel-about" class="panel">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"><div class="card-title-icon">👤</div> Sobre mí</div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Etiqueta de sección</label>
+                        <input type="text" id="about-sectionLabel" placeholder="About">
+                    </div>
+                    <div class="form-group">
+                        <label>Título de sección</label>
+                        <input type="text" id="about-sectionTitle" placeholder="Mi filosofía de diseño">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Párrafos (uno por línea)</label>
+                    <textarea id="about-paragraphs" rows="5" placeholder="Párrafo 1&#10;Párrafo 2"></textarea>
+                    <p class="hint">Podés usar HTML básico: &lt;strong&gt;texto&lt;/strong&gt; para negritas.</p>
+                </div>
+                <div class="divider"></div>
+                <div class="form-group">
+                    <label>Texto del bloque de enfoque</label>
+                    <input type="text" id="about-focusLabel" placeholder="En mis proyectos, me enfoco en:">
+                </div>
+                <div class="form-group">
+                    <label>Áreas de enfoque (una por línea)</label>
+                    <textarea id="about-focusAreas" rows="4" placeholder="Área 1&#10;Área 2&#10;Área 3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Tags de experiencia (uno por línea)</label>
+                    <textarea id="about-experienceTags" rows="3" placeholder="Educación universitaria&#10;E-learning corporativo"></textarea>
+                </div>
+            </div>
+            <div class="save-bar"><button class="btn btn-primary save-btn" onclick="saveAll()">💾 Guardar cambios</button></div>
+        </div>
+
+        <!-- Expertise Panel -->
+        <div id="panel-expertise" class="panel">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"><div class="card-title-icon">⭐</div> Expertise</div>
+                    <button class="btn btn-secondary btn-sm" onclick="addExpertise()">+ Agregar área</button>
+                </div>
+                <div id="expertiseList"></div>
+            </div>
+            <div class="save-bar"><button class="btn btn-primary save-btn" onclick="saveAll()">💾 Guardar cambios</button></div>
+        </div>
+
+        <!-- Projects Panel -->
+        <div id="panel-projects" class="panel">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"><div class="card-title-icon">📋</div> Encabezado de sección</div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Etiqueta</label>
+                        <input type="text" id="proj-section-label" placeholder="Portfolio">
+                    </div>
+                    <div class="form-group">
+                        <label>Título</label>
+                        <input type="text" id="proj-section-title" placeholder="Proyectos seleccionados">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Subtítulo</label>
+                    <textarea id="proj-section-subtitle" rows="2" placeholder="Descripción de la sección"></textarea>
+                </div>
+            </div>
+
+            <div class="projects-panel-header">
+                <h3 style="font-size:1rem;font-weight:700">Proyectos</h3>
+                <button class="btn btn-primary btn-sm" onclick="addProject()">+ Nuevo proyecto</button>
+            </div>
+
+            <div id="projectsList"></div>
+            <div class="save-bar"><button class="btn btn-primary save-btn" onclick="saveAll()">💾 Guardar cambios</button></div>
+        </div>
+
+        <!-- Competencies Panel -->
+        <div id="panel-competencies" class="panel">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"><div class="card-title-icon">✅</div> Competencias</div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Etiqueta de sección</label>
+                        <input type="text" id="comp-label" placeholder="Competencias">
+                    </div>
+                    <div class="form-group">
+                        <label>Título de sección</label>
+                        <input type="text" id="comp-title" placeholder="Competencias clave">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Subtítulo</label>
+                    <input type="text" id="comp-subtitle" placeholder="Habilidades demostradas en todos los proyectos">
+                </div>
+                <div class="divider"></div>
+                <div class="form-group">
+                    <label>Competencias (una por línea)</label>
+                    <textarea id="comp-items" rows="8" placeholder="Competencia 1&#10;Competencia 2&#10;Competencia 3"></textarea>
+                </div>
+            </div>
+            <div class="save-bar"><button class="btn btn-primary save-btn" onclick="saveAll()">💾 Guardar cambios</button></div>
+        </div>
+
+        <!-- Contact Panel -->
+        <div id="panel-contact" class="panel">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"><div class="card-title-icon">✉️</div> Contacto</div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Etiqueta de sección</label>
+                        <input type="text" id="contact-label" placeholder="Contacto">
+                    </div>
+                    <div class="form-group">
+                        <label>Título</label>
+                        <input type="text" id="contact-title" placeholder="Conectemos">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Subtítulo</label>
+                    <textarea id="contact-subtitle" rows="2"></textarea>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="contact-email" placeholder="tu@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Teléfono / WhatsApp</label>
+                        <input type="text" id="contact-phone" placeholder="+54 9 11 0000-0000">
+                    </div>
+                </div>
+            </div>
+            <div class="save-bar"><button class="btn btn-primary save-btn" onclick="saveAll()">💾 Guardar cambios</button></div>
+        </div>
+
+        <!-- Footer Panel -->
+        <div id="panel-footer" class="panel">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"><div class="card-title-icon">📄</div> Footer</div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Nombre</label>
+                        <input type="text" id="footer-name">
+                    </div>
+                    <div class="form-group">
+                        <label>Título</label>
+                        <input type="text" id="footer-title-input">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Texto de copyright</label>
+                    <input type="text" id="footer-copyright">
+                </div>
+            </div>
+            <div class="save-bar"><button class="btn btn-primary save-btn" onclick="saveAll()">💾 Guardar cambios</button></div>
+        </div>
+
+        <!-- Images Panel -->
+        <div id="panel-images" class="panel">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"><div class="card-title-icon">📤</div> Subir imágenes</div>
+                </div>
+                <div class="upload-zone" id="uploadZone" onclick="document.getElementById('globalImageUpload').click()">
+                    <input type="file" class="file-input-hidden" id="globalImageUpload" accept="image/*" multiple onchange="uploadImages(this.files)">
+                    <span class="upload-zone-icon">🖼️</span>
+                    <p>Hacé <strong>clic</strong> para subir imágenes o arrastrálas aquí</p>
+                    <p style="font-size:.78rem;margin-top:6px">JPG, PNG, WebP · Máximo 10 MB por imagen</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"><div class="card-title-icon">🗂️</div> Librería de imágenes</div>
+                    <button class="btn btn-secondary btn-sm" onclick="renderImageLibrary()">↻ Actualizar</button>
+                </div>
+                <div class="img-library-grid" id="imageLibraryGrid"></div>
+            </div>
+        </div>
+
+    </main>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-    const API_BASE = '';
-    let data = null;
-    let token = null;
+const API_BASE = '';
+let data = null;
+let token = null;
 
-    // ── Login ──
-    async function login() {
-        const pw = document.getElementById('passwordInput').value;
-        try {
-            const res = await fetch(`${API_BASE}/api/login`, {
-                method: 'POST', headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ password: pw })
-            });
-            const result = await res.json();
-            if (res.ok) {
-                token = result.token;
-                document.getElementById('loginScreen').style.display = 'none';
-                document.getElementById('adminPanel').style.display = 'block';
-                loadData();
-            } else {
-                document.getElementById('loginError').classList.add('show');
-            }
-        } catch (e) {
-            document.getElementById('loginError').textContent = 'Connection error. Is the server running?';
+// ── Panel metadata ──
+const panelMeta = {
+    hero:          { title: 'Hero', desc: 'Editá el encabezado principal del portfolio' },
+    about:         { title: 'Sobre mí', desc: 'Filosofía, párrafos y áreas de enfoque' },
+    expertise:     { title: 'Expertise', desc: 'Áreas de expertise con ícono y descripción' },
+    projects:      { title: 'Proyectos', desc: 'Proyectos con secciones y campos personalizados' },
+    competencies:  { title: 'Competencias', desc: 'Lista de competencias clave' },
+    contact:       { title: 'Contacto', desc: 'Información de contacto' },
+    footer:        { title: 'Footer', desc: 'Nombre, título y copyright' },
+    images:        { title: 'Librería de imágenes', desc: 'Subí y administrá las imágenes del portfolio' },
+};
+
+// ── Switch panel ──
+function switchPanel(name) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+    document.getElementById('panel-' + name).classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(b => {
+        if (b.textContent.trim().toLowerCase().includes(name === 'hero' ? 'hero' :
+            name === 'about' ? 'sobre' : name === 'expertise' ? 'expertise' :
+            name === 'projects' ? 'proyectos' : name === 'competencies' ? 'competencias' :
+            name === 'contact' ? 'contacto' : name === 'footer' ? 'footer' : 'librería')) {
+            b.classList.add('active');
+        }
+    });
+    document.getElementById('panelTitle').textContent = panelMeta[name].title;
+    document.getElementById('panelDesc').textContent = panelMeta[name].desc;
+    if (name === 'images') renderImageLibrary();
+}
+
+// ── Login ──
+async function login() {
+    const pw = document.getElementById('passwordInput').value;
+    try {
+        const res = await fetch(`${API_BASE}/api/login`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ password: pw })
+        });
+        const result = await res.json();
+        if (res.ok) {
+            token = result.token;
+            sessionStorage.setItem('adminToken', token);
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('adminApp').style.display = 'flex';
+            loadData();
+        } else {
             document.getElementById('loginError').classList.add('show');
         }
+    } catch (e) {
+        document.getElementById('loginError').textContent = 'Error de conexión. ¿Está corriendo el servidor?';
+        document.getElementById('loginError').classList.add('show');
     }
-    document.getElementById('passwordInput').addEventListener('keydown', e => {
-        if (e.key === 'Enter') login();
-    });
+}
+document.getElementById('passwordInput').addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
 
-    function logout() {
-        token = null;
-        document.getElementById('loginScreen').style.display = 'flex';
-        document.getElementById('adminPanel').style.display = 'none';
-        document.getElementById('passwordInput').value = '';
-        document.getElementById('loginError').classList.remove('show');
-    }
+function logout() {
+    token = null;
+    sessionStorage.removeItem('adminToken');
+    document.getElementById('loginScreen').style.display = 'flex';
+    document.getElementById('adminApp').style.display = 'none';
+    document.getElementById('passwordInput').value = '';
+    document.getElementById('loginError').classList.remove('show');
+}
 
-    // ── Check auth on load ──
-    (async function checkAuth() {
-        try {
-            const stored = sessionStorage.getItem('adminToken');
-            if (stored) {
-                const res = await fetch(`${API_BASE}/api/auth-status`, {
-                    headers: { 'Authorization': `Bearer ${stored}` }
-                });
-                const result = await res.json();
-                if (result.authenticated) {
-                    token = stored;
-                    document.getElementById('loginScreen').style.display = 'none';
-                    document.getElementById('adminPanel').style.display = 'block';
-                    loadData();
-                }
-            }
-        } catch(e) {}
-    })();
-
-    // ── Toast ──
-    function showToast(msg, type = 'success') {
-        const t = document.getElementById('toast');
-        t.textContent = msg; t.className = `toast ${type}`;
-        setTimeout(() => t.classList.add('show'), 10);
-        setTimeout(() => t.classList.remove('show'), 3000);
-    }
-
-    // ── Load Data ──
-    async function loadData() {
-        try {
-            const res = await fetch(`${API_BASE}/api/data`);
-            data = await res.json();
-            renderAll();
-            renderImages();
-        } catch (e) {
-            showToast('Failed to load data', 'error');
+// ── Auto-login ──
+(async function checkAuth() {
+    const stored = sessionStorage.getItem('adminToken');
+    if (!stored) return;
+    try {
+        const res = await fetch(`${API_BASE}/api/auth-status`, { headers: { 'Authorization': `Bearer ${stored}` } });
+        const r = await res.json();
+        if (r.authenticated) {
+            token = stored;
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('adminApp').style.display = 'flex';
+            loadData();
         }
+    } catch(e) {}
+})();
+
+// ── Toast ──
+function showToast(msg, type = 'success') {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.className = `toast ${type}`;
+    t.innerHTML = (type === 'success' ? '✓ ' : '✕ ') + msg;
+    setTimeout(() => t.classList.add('show'), 10);
+    setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+// ── Load data ──
+async function loadData() {
+    try {
+        const res = await fetch(`${API_BASE}/api/data`);
+        data = await res.json();
+        renderAll();
+    } catch (e) {
+        showToast('Error al cargar datos', 'error');
     }
+}
 
-    // ── Get nested value ──
-    function getVal(obj, path) {
-        return path.split('.').reduce((o, k) => o && o[k], obj);
-    }
+// ── Render all panels ──
+function renderAll() {
+    // Hero
+    setVal('hero-firstName', data.hero.firstName);
+    setVal('hero-lastName', data.hero.lastName);
+    setVal('hero-title', data.hero.title);
+    setVal('hero-badge', data.hero.badge);
 
-    // ── Render all form fields ──
-    function renderAll() {
-        // Simple text inputs
-        document.querySelectorAll('[data-path]').forEach(el => {
-            const val = getVal(data, el.dataset.path);
-            if (Array.isArray(val)) {
-                el.value = val.join('\n');
-            } else {
-                el.value = val || '';
-            }
-        });
+    // About
+    setVal('about-sectionLabel', data.about.sectionLabel);
+    setVal('about-sectionTitle', data.about.sectionTitle);
+    setVal('about-paragraphs', (data.about.paragraphs || []).join('\n'));
+    setVal('about-focusLabel', data.about.focusLabel);
+    setVal('about-focusAreas', (data.about.focusAreas || []).join('\n'));
+    setVal('about-experienceTags', (data.about.experienceTags || []).join('\n'));
 
-        // Render projects
-        renderProjects();
-    }
+    // Expertise
+    renderExpertiseList();
 
-    // ── Render Image Manager ──
-    async function renderImages() {
-        try {
-            const res = await fetch(`${API_BASE}/api/images`, {
-                headers: { 'Authorization': `Bearer ${token}` }
-            });
-            const images = await res.json();
-            const grid = document.getElementById('imageGrid');
-            grid.innerHTML = images.map(img => `
-                <div class="image-card">
-                    <img src="${img.path}" alt="${img.filename}">
-                    <button class="img-del" onclick="deleteImage('${img.filename}')">✕</button>
-                    <div class="img-info">
-                        <div class="img-name">${img.filename}</div>
-                        <div style="color:#9ca3af">${(img.size / 1024).toFixed(1)} KB</div>
+    // Projects section header
+    setVal('proj-section-label', data.projectsSection.label);
+    setVal('proj-section-title', data.projectsSection.title);
+    setVal('proj-section-subtitle', data.projectsSection.subtitle);
+
+    // Projects
+    renderProjectsList();
+
+    // Competencies
+    setVal('comp-label', data.competenciesSection.label);
+    setVal('comp-title', data.competenciesSection.title);
+    setVal('comp-subtitle', data.competenciesSection.subtitle);
+    setVal('comp-items', (data.competencies || []).join('\n'));
+
+    // Contact
+    setVal('contact-label', data.contact.sectionLabel);
+    setVal('contact-title', data.contact.title);
+    setVal('contact-subtitle', data.contact.subtitle);
+    setVal('contact-email', data.contact.email);
+    setVal('contact-phone', data.contact.phone);
+
+    // Footer
+    setVal('footer-name', data.footer.name);
+    setVal('footer-title-input', data.footer.title);
+    setVal('footer-copyright', data.footer.copyright);
+}
+
+function setVal(id, val) {
+    const el = document.getElementById(id);
+    if (el) el.value = val || '';
+}
+
+// ── Expertise list ──
+function renderExpertiseList() {
+    const list = document.getElementById('expertiseList');
+    list.innerHTML = (data.expertise || []).map((ex, i) => `
+        <div class="custom-section-item" style="margin-bottom:10px">
+            <div class="custom-section-header">
+                <input class="section-label-input" value="${esc(ex.icon)}" placeholder="🏗️" style="width:60px;text-align:center"
+                    oninput="data.expertise[${i}].icon = this.value">
+                <input class="section-label-input" value="${esc(ex.title)}" placeholder="Título"
+                    oninput="data.expertise[${i}].title = this.value" style="flex:1">
+                <button class="btn btn-danger btn-xs" onclick="removeExpertise(${i})">✕</button>
+            </div>
+            <input type="text" value="${esc(ex.description)}" placeholder="Descripción breve"
+                oninput="data.expertise[${i}].description = this.value"
+                style="margin-bottom:0;padding:7px 10px;border:1.5px solid var(--border);border-radius:6px;background:var(--surface-3);color:var(--text);font-size:.83rem;font-family:inherit;width:100%">
+        </div>
+    `).join('');
+}
+
+function addExpertise() {
+    if (!data.expertise) data.expertise = [];
+    data.expertise.push({ icon: '✦', title: '', description: '' });
+    renderExpertiseList();
+}
+
+function removeExpertise(i) {
+    data.expertise.splice(i, 1);
+    renderExpertiseList();
+}
+
+// ── Projects list ──
+function renderProjectsList() {
+    const container = document.getElementById('projectsList');
+    container.innerHTML = (data.projects || []).map((proj, pIdx) => `
+        <div class="project-block" id="pb-${pIdx}">
+            <div class="project-block-header" onclick="toggleProjectBlock(${pIdx})">
+                <div class="project-block-icon">${pIdx + 1}</div>
+                <div class="project-block-title">
+                    <strong>${proj.title || 'Sin título'}</strong>
+                    <span>${proj.number || ''} · ${(proj.sections||[]).length} sección(es) · ${(proj.images||[]).length} imagen(es)</span>
+                </div>
+                <div class="project-block-actions" onclick="event.stopPropagation()">
+                    <button class="order-btn" title="Subir" onclick="moveProject(${pIdx}, -1)" ${pIdx===0?'disabled':''}>↑</button>
+                    <button class="order-btn" title="Bajar" onclick="moveProject(${pIdx}, 1)" ${pIdx===(data.projects.length-1)?'disabled':''}>↓</button>
+                    <button class="btn btn-danger btn-xs" onclick="removeProject(${pIdx})">Eliminar</button>
+                </div>
+                <span style="color:var(--text-muted);font-size:.8rem;margin-left:6px">▸</span>
+            </div>
+            <div class="project-block-body">
+                <!-- Basic info -->
+                <div class="form-grid" style="margin-bottom:14px">
+                    <div class="form-group">
+                        <label>Número / etiqueta</label>
+                        <input type="text" value="${esc(proj.number)}" placeholder="Proyecto 1"
+                            oninput="data.projects[${pIdx}].number = this.value; refreshProjectHeader(${pIdx})">
+                    </div>
+                    <div class="form-group">
+                        <label>Título del proyecto</label>
+                        <input type="text" value="${esc(proj.title)}" placeholder="Título"
+                            oninput="data.projects[${pIdx}].title = this.value; refreshProjectHeader(${pIdx})">
                     </div>
                 </div>
-            `).join('');
-        } catch(e) {}
+
+                <div class="divider"></div>
+
+                <!-- Custom sections -->
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+                    <label style="margin:0;font-size:.78rem">Secciones personalizadas</label>
+                    <button class="btn btn-secondary btn-xs" onclick="addSection(${pIdx})">+ Agregar sección</button>
+                </div>
+                <div class="custom-sections-list" id="sections-${pIdx}">
+                    ${renderSections(pIdx)}
+                </div>
+
+                <div class="divider"></div>
+
+                <!-- Tools -->
+                <div class="form-group">
+                    <label>Herramientas / tecnologías (una por línea)</label>
+                    <textarea rows="3" placeholder="Herramienta 1&#10;Herramienta 2"
+                        oninput="data.projects[${pIdx}].tools = this.value.split('\\n').filter(Boolean)"
+                    >${(proj.tools||[]).join('\n')}</textarea>
+                </div>
+
+                <div class="divider"></div>
+
+                <!-- Samples -->
+                <div class="form-grid" style="margin-bottom:14px">
+                    <div class="form-group">
+                        <label>Etiqueta de muestras</label>
+                        <input type="text" value="${esc(proj.samplesLabel)}" placeholder="Muestras de trabajo"
+                            oninput="data.projects[${pIdx}].samplesLabel = this.value">
+                    </div>
+                    <div class="form-group">
+                        <label>Texto introductorio</label>
+                        <input type="text" value="${esc(proj.samplesText)}" placeholder="Descripción de las muestras"
+                            oninput="data.projects[${pIdx}].samplesText = this.value">
+                    </div>
+                </div>
+
+                <!-- Images -->
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+                    <label style="margin:0;font-size:.78rem">Imágenes del proyecto</label>
+                    <button class="btn btn-secondary btn-xs" onclick="addProjectImage(${pIdx})">+ Agregar imagen</button>
+                </div>
+                <div class="project-images-list" id="proj-images-${pIdx}">
+                    ${renderProjectImages(pIdx)}
+                </div>
+                <div>
+                    <input type="file" class="file-input-hidden" id="proj-upload-${pIdx}" accept="image/*" multiple
+                        onchange="uploadAndAddToProject(${pIdx}, this.files)">
+                    <button class="btn btn-secondary btn-sm" onclick="document.getElementById('proj-upload-${pIdx}').click()">
+                        📤 Subir imagen a este proyecto
+                    </button>
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+function refreshProjectHeader(pIdx) {
+    const el = document.querySelector(`#pb-${pIdx} .project-block-title strong`);
+    if (el) el.textContent = data.projects[pIdx].title || 'Sin título';
+}
+
+function toggleProjectBlock(pIdx) {
+    const el = document.getElementById('pb-' + pIdx);
+    el.classList.toggle('pb-open');
+}
+
+function addProject() {
+    data.projects.push({
+        number: `Proyecto ${data.projects.length + 1}`,
+        title: '',
+        sections: [
+            { label: 'Descripción general', type: 'paragraph', content: '' },
+            { label: 'Mi rol', type: 'list', content: [] }
+        ],
+        tools: [],
+        samplesLabel: 'Muestras de trabajo',
+        samplesText: '',
+        images: []
+    });
+    renderProjectsList();
+    // Open the new project block
+    setTimeout(() => toggleProjectBlock(data.projects.length - 1), 50);
+    showToast('Proyecto agregado');
+}
+
+function removeProject(pIdx) {
+    if (!confirm(`¿Eliminar "${data.projects[pIdx].title || 'este proyecto'}"?`)) return;
+    data.projects.splice(pIdx, 1);
+    renderProjectsList();
+    showToast('Proyecto eliminado');
+}
+
+function moveProject(pIdx, dir) {
+    const newIdx = pIdx + dir;
+    if (newIdx < 0 || newIdx >= data.projects.length) return;
+    [data.projects[pIdx], data.projects[newIdx]] = [data.projects[newIdx], data.projects[pIdx]];
+    renderProjectsList();
+}
+
+// ── Sections ──
+function renderSections(pIdx) {
+    return (data.projects[pIdx].sections || []).map((sec, sIdx) => `
+        <div class="custom-section-item" id="sec-${pIdx}-${sIdx}">
+            <div class="custom-section-header">
+                <input class="section-label-input" value="${esc(sec.label)}" placeholder="Nombre de la sección"
+                    oninput="data.projects[${pIdx}].sections[${sIdx}].label = this.value">
+                <button class="section-type-badge ${sec.type === 'paragraph' ? 'type-paragraph' : 'type-list'}"
+                    onclick="toggleSectionType(${pIdx}, ${sIdx})"
+                    title="Clic para cambiar tipo">
+                    ${sec.type === 'paragraph' ? '¶ Párrafo' : '≡ Lista'}
+                </button>
+                <button class="btn btn-danger btn-xs" onclick="removeSection(${pIdx}, ${sIdx})">✕</button>
+            </div>
+            ${sec.type === 'paragraph' ? `
+                <textarea rows="3" placeholder="Contenido del párrafo"
+                    oninput="data.projects[${pIdx}].sections[${sIdx}].content = this.value"
+                    style="width:100%;padding:8px 10px;border:1.5px solid var(--border);border-radius:6px;background:var(--surface-3);color:var(--text);font-size:.83rem;font-family:inherit;resize:vertical"
+                >${esc(sec.content || '')}</textarea>
+            ` : `
+                <div class="list-items-area" id="list-${pIdx}-${sIdx}">
+                    ${(sec.content || []).map((item, iIdx) => `
+                        <div class="list-item-row">
+                            <input type="text" value="${esc(item)}" placeholder="Ítem de la lista"
+                                oninput="data.projects[${pIdx}].sections[${sIdx}].content[${iIdx}] = this.value">
+                            <button class="btn btn-danger btn-icon btn-icon-sm" onclick="removeListItem(${pIdx}, ${sIdx}, ${iIdx})">✕</button>
+                        </div>
+                    `).join('')}
+                </div>
+                <button class="btn btn-secondary btn-xs" style="margin-top:6px" onclick="addListItem(${pIdx}, ${sIdx})">+ Ítem</button>
+            `}
+        </div>
+    `).join('');
+}
+
+function addSection(pIdx) {
+    if (!data.projects[pIdx].sections) data.projects[pIdx].sections = [];
+    data.projects[pIdx].sections.push({ label: 'Nueva sección', type: 'paragraph', content: '' });
+    document.getElementById(`sections-${pIdx}`).innerHTML = renderSections(pIdx);
+}
+
+function removeSection(pIdx, sIdx) {
+    data.projects[pIdx].sections.splice(sIdx, 1);
+    document.getElementById(`sections-${pIdx}`).innerHTML = renderSections(pIdx);
+}
+
+function toggleSectionType(pIdx, sIdx) {
+    const sec = data.projects[pIdx].sections[sIdx];
+    if (sec.type === 'paragraph') {
+        sec.type = 'list';
+        sec.content = sec.content ? [sec.content] : [];
+    } else {
+        sec.type = 'paragraph';
+        sec.content = Array.isArray(sec.content) ? sec.content.join(' ') : '';
     }
+    document.getElementById(`sections-${pIdx}`).innerHTML = renderSections(pIdx);
+}
 
-    // ── Upload Image ──
-    async function uploadImage() {
-        const fileInput = document.getElementById('imageUpload');
-        const file = fileInput.files[0];
-        if (!file) return showToast('Select an image first', 'error');
+function addListItem(pIdx, sIdx) {
+    if (!Array.isArray(data.projects[pIdx].sections[sIdx].content))
+        data.projects[pIdx].sections[sIdx].content = [];
+    data.projects[pIdx].sections[sIdx].content.push('');
+    document.getElementById(`sections-${pIdx}`).innerHTML = renderSections(pIdx);
+}
 
+function removeListItem(pIdx, sIdx, iIdx) {
+    data.projects[pIdx].sections[sIdx].content.splice(iIdx, 1);
+    document.getElementById(`sections-${pIdx}`).innerHTML = renderSections(pIdx);
+}
+
+// ── Project Images ──
+function renderProjectImages(pIdx) {
+    const images = data.projects[pIdx].images || [];
+    if (!images.length) return '<p style="color:var(--text-muted);font-size:.82rem">No hay imágenes. Subí una o ingresá la ruta manualmente.</p>';
+    return images.map((img, iIdx) => `
+        <div class="proj-image-item">
+            <div class="proj-image-preview">
+                ${img.src ? `<img src="${img.src}" alt="${esc(img.alt||'')}">` : '📷'}
+            </div>
+            <div class="proj-image-fields">
+                <input type="text" value="${esc(img.src||'')}" placeholder="Ruta de imagen (images/nombre.jpg)"
+                    oninput="data.projects[${pIdx}].images[${iIdx}].src = this.value; refreshImgPreview(${pIdx}, ${iIdx}, this.value)">
+                <input type="text" value="${esc(img.alt||'')}" placeholder="Texto alternativo (accesibilidad)"
+                    oninput="data.projects[${pIdx}].images[${iIdx}].alt = this.value">
+                <input type="text" value="${esc(img.caption||'')}" placeholder="Caption corto (aparece al pasar el mouse)"
+                    oninput="data.projects[${pIdx}].images[${iIdx}].caption = this.value">
+                <textarea placeholder="Caption largo (aparece en el lightbox al ampliar)"
+                    oninput="data.projects[${pIdx}].images[${iIdx}].lightboxCaption = this.value"
+                >${esc(img.lightboxCaption||'')}</textarea>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:4px">
+                <button class="btn btn-danger btn-icon" onclick="removeProjectImage(${pIdx}, ${iIdx})" title="Eliminar">✕</button>
+                ${iIdx > 0 ? `<button class="order-btn" onclick="moveProjectImage(${pIdx}, ${iIdx}, -1)" title="Subir">↑</button>` : ''}
+                ${iIdx < (data.projects[pIdx].images.length - 1) ? `<button class="order-btn" onclick="moveProjectImage(${pIdx}, ${iIdx}, 1)" title="Bajar">↓</button>` : ''}
+            </div>
+        </div>
+    `).join('');
+}
+
+function refreshImgPreview(pIdx, iIdx, src) {
+    const imgEl = document.querySelector(`#proj-images-${pIdx} .proj-image-item:nth-child(${iIdx+1}) .proj-image-preview img`);
+    if (imgEl) imgEl.src = src;
+}
+
+function addProjectImage(pIdx) {
+    if (!data.projects[pIdx].images) data.projects[pIdx].images = [];
+    data.projects[pIdx].images.push({ src: '', alt: '', caption: '', lightboxCaption: '' });
+    document.getElementById(`proj-images-${pIdx}`).innerHTML = renderProjectImages(pIdx);
+}
+
+function removeProjectImage(pIdx, iIdx) {
+    data.projects[pIdx].images.splice(iIdx, 1);
+    document.getElementById(`proj-images-${pIdx}`).innerHTML = renderProjectImages(pIdx);
+}
+
+function moveProjectImage(pIdx, iIdx, dir) {
+    const arr = data.projects[pIdx].images;
+    const newIdx = iIdx + dir;
+    if (newIdx < 0 || newIdx >= arr.length) return;
+    [arr[iIdx], arr[newIdx]] = [arr[newIdx], arr[iIdx]];
+    document.getElementById(`proj-images-${pIdx}`).innerHTML = renderProjectImages(pIdx);
+}
+
+// ── Upload image & add to specific project ──
+async function uploadAndAddToProject(pIdx, files) {
+    for (const file of files) {
         const formData = new FormData();
         formData.append('image', file);
-
         try {
             const res = await fetch(`${API_BASE}/api/upload`, {
                 method: 'POST',
@@ -429,147 +1166,148 @@
             });
             const result = await res.json();
             if (res.ok) {
-                showToast(`Uploaded: ${result.filename}`);
-                fileInput.value = '';
-                renderImages();
+                if (!data.projects[pIdx].images) data.projects[pIdx].images = [];
+                data.projects[pIdx].images.push({
+                    src: result.path,
+                    alt: file.name.replace(/\.[^.]+$/, '').replace(/[_-]/g, ' '),
+                    caption: '',
+                    lightboxCaption: ''
+                });
+                document.getElementById(`proj-images-${pIdx}`).innerHTML = renderProjectImages(pIdx);
+                showToast(`✓ ${result.filename} subida`);
             } else {
-                showToast('Upload failed', 'error');
+                showToast('Error al subir: ' + result.error, 'error');
             }
         } catch(e) {
-            showToast('Upload failed', 'error');
+            showToast('Error de conexión al subir', 'error');
         }
     }
+}
 
-    // ── Delete Image ──
-    async function deleteImage(filename) {
-        if (!confirm(`Delete "${filename}"?`)) return;
+// ── Upload to global library ──
+async function uploadImages(files) {
+    for (const file of files) {
+        const formData = new FormData();
+        formData.append('image', file);
         try {
-            const res = await fetch(`${API_BASE}/api/images/${filename}`, {
-                method: 'DELETE',
-                headers: { 'Authorization': `Bearer ${token}` }
+            const res = await fetch(`${API_BASE}/api/upload`, {
+                method: 'POST',
+                headers: { 'Authorization': `Bearer ${token}` },
+                body: formData
             });
-            if (res.ok) {
-                showToast(`Deleted: ${filename}`);
-                renderImages();
-            }
-        } catch(e) {}
+            const result = await res.json();
+            if (res.ok) showToast(`✓ ${result.filename} subida`);
+            else showToast('Error al subir', 'error');
+        } catch(e) {
+            showToast('Error al subir', 'error');
+        }
     }
+    renderImageLibrary();
+}
 
-    // ── Render Projects ──
-    function renderProjects() {
-        const container = document.getElementById('projectsContainer');
-        container.innerHTML = data.projects.map((proj, pIdx) => `
-            <div class="project-editor">
-                <h3>📁 ${proj.title}</h3>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label>Number</label>
-                        <input type="text" value="${proj.number}" onchange="updateData('projects.${pIdx}.number', this.value)">
-                    </div>
-                    <div class="form-group">
-                        <label>Title</label>
-                        <input type="text" value="${proj.title.replace(/"/g,'&quot;')}" onchange="updateData('projects.${pIdx}.title', this.value)">
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label>Overview</label>
-                    <textarea onchange="updateData('projects.${pIdx}.overview', this.value)" rows="3">${proj.overview}</textarea>
-                </div>
-                <div class="form-group">
-                    <label>Role Items (one per line)</label>
-                    <textarea onchange="updateData('projects.${pIdx}.roleItems', this.value.split('\\n').filter(Boolean))" rows="4">${proj.roleItems.join('\n')}</textarea>
-                </div>
-                <div class="form-group">
-                    <label>Contributions (one per line)</label>
-                    <textarea onchange="updateData('projects.${pIdx}.contributions', this.value.split('\\n').filter(Boolean))" rows="4">${proj.contributions.join('\n')}</textarea>
-                </div>
-                <div class="form-group">
-                    <label>Outcomes (one per line)</label>
-                    <textarea onchange="updateData('projects.${pIdx}.outcomes', this.value.split('\\n').filter(Boolean))" rows="4">${proj.outcomes.join('\n')}</textarea>
-                </div>
-                <div class="form-group">
-                    <label>Tools (one per line)</label>
-                    <textarea onchange="updateData('projects.${pIdx}.tools', this.value.split('\\n').filter(Boolean))" rows="3">${proj.tools.join('\n')}</textarea>
-                </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label>Samples Label</label>
-                        <input type="text" value="${proj.samplesLabel}" onchange="updateData('projects.${pIdx}.samplesLabel', this.value)">
-                    </div>
-                    <div class="form-group">
-                        <label>Samples Text</label>
-                        <input type="text" value="${proj.samplesText}" onchange="updateData('projects.${pIdx}.samplesText', this.value)">
-                    </div>
-                </div>
-
-                <!-- Images for this project -->
-                <div style="margin-top:12px">
-                    <label style="font-size:.8rem;font-weight:600;color:#374151;display:block;margin-bottom:8px">Images & Captions</label>
-                    ${proj.images.map((img, iIdx) => `
-                        <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:12px;padding:12px;background:#fff;border-radius:8px;border:1px solid #e5e7eb">
-                            <img src="${img.src}" style="width:80px;height:60px;object-fit:cover;border-radius:4px;flex-shrink:0">
-                            <div style="flex:1;display:flex;flex-direction:column;gap:6px">
-                                <input type="text" value="${img.src}" placeholder="Image path" style="padding:6px 10px;border:1px solid #e5e7eb;border-radius:6px;font-size:.8rem"
-                                    onchange="updateData('projects.${pIdx}.images.${iIdx}.src', this.value)">
-                                <input type="text" value="${img.alt}" placeholder="Alt text" style="padding:6px 10px;border:1px solid #e5e7eb;border-radius:6px;font-size:.8rem"
-                                    onchange="updateData('projects.${pIdx}.images.${iIdx}.alt', this.value)">
-                                <input type="text" value="${img.caption}" placeholder="Gallery caption" style="padding:6px 10px;border:1px solid #e5e7eb;border-radius:6px;font-size:.8rem"
-                                    onchange="updateData('projects.${pIdx}.images.${iIdx}.caption', this.value)">
-                                <textarea placeholder="Lightbox caption (long description)" style="padding:6px 10px;border:1px solid #e5e7eb;border-radius:6px;font-size:.8rem;min-height:40px"
-                                    onchange="updateData('projects.${pIdx}.images.${iIdx}.lightboxCaption', this.value)">${img.lightboxCaption}</textarea>
-                            </div>
-                        </div>
-                    `).join('')}
+// ── Image library ──
+async function renderImageLibrary() {
+    try {
+        const res = await fetch(`${API_BASE}/api/images`, { headers: { 'Authorization': `Bearer ${token}` } });
+        const images = await res.json();
+        const grid = document.getElementById('imageLibraryGrid');
+        if (!images.length) {
+            grid.innerHTML = '<p style="color:var(--text-muted);font-size:.85rem;grid-column:1/-1">No hay imágenes subidas aún.</p>';
+            return;
+        }
+        grid.innerHTML = images.map(img => `
+            <div class="img-library-card">
+                <img src="${img.path}" alt="${img.filename}">
+                <button class="img-delete-btn" onclick="deleteImage('${img.filename}')">✕</button>
+                <div class="img-library-info">
+                    <div class="img-library-name">${img.filename}</div>
+                    <div class="img-library-size">${(img.size / 1024).toFixed(1)} KB</div>
+                    <button class="btn btn-secondary btn-xs" style="margin-top:6px;width:100%"
+                        onclick="navigator.clipboard.writeText('images/${img.filename}'); showToast('Ruta copiada')">
+                        📋 Copiar ruta
+                    </button>
                 </div>
             </div>
         `).join('');
-    }
+    } catch(e) {}
+}
 
-    // ── Update data in memory ──
-    function updateData(path, value) {
-        const keys = path.split('.');
-        let obj = data;
-        for (let i = 0; i < keys.length - 1; i++) {
-            obj = obj[keys[i]];
-        }
-        obj[keys[keys.length - 1]] = value;
-    }
+async function deleteImage(filename) {
+    if (!confirm(`¿Eliminar "${filename}"?`)) return;
+    const res = await fetch(`${API_BASE}/api/images/${filename}`, {
+        method: 'DELETE', headers: { 'Authorization': `Bearer ${token}` }
+    });
+    if (res.ok) { showToast(`Eliminada: ${filename}`); renderImageLibrary(); }
+}
 
-    // ── Save All ──
-    async function saveAll() {
-        // Read all simple fields
-        document.querySelectorAll('[data-path]').forEach(el => {
-            const val = el.value;
-            const keys = el.dataset.path.split('.');
-            let obj = data;
-            for (let i = 0; i < keys.length - 1; i++) obj = obj[keys[i]];
-            const key = keys[keys.length - 1];
-            if (Array.isArray(obj[key])) {
-                obj[key] = val.split('\n').filter(Boolean);
-            } else {
-                obj[key] = val;
-            }
+// ── Drag & drop upload zone ──
+const uploadZone = document.getElementById('uploadZone');
+if (uploadZone) {
+    uploadZone.addEventListener('dragover', e => { e.preventDefault(); uploadZone.classList.add('drag-over'); });
+    uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('drag-over'));
+    uploadZone.addEventListener('drop', e => {
+        e.preventDefault(); uploadZone.classList.remove('drag-over');
+        uploadImages(e.dataTransfer.files);
+    });
+}
+
+// ── Save all ──
+async function saveAll() {
+    // Read form fields into data object
+    data.hero.firstName    = gv('hero-firstName');
+    data.hero.lastName     = gv('hero-lastName');
+    data.hero.title        = gv('hero-title');
+    data.hero.badge        = gv('hero-badge');
+
+    data.about.sectionLabel  = gv('about-sectionLabel');
+    data.about.sectionTitle  = gv('about-sectionTitle');
+    data.about.paragraphs    = lines('about-paragraphs');
+    data.about.focusLabel    = gv('about-focusLabel');
+    data.about.focusAreas    = lines('about-focusAreas');
+    data.about.experienceTags = lines('about-experienceTags');
+
+    data.projectsSection.label    = gv('proj-section-label');
+    data.projectsSection.title    = gv('proj-section-title');
+    data.projectsSection.subtitle = gv('proj-section-subtitle');
+
+    data.competenciesSection.label    = gv('comp-label');
+    data.competenciesSection.title    = gv('comp-title');
+    data.competenciesSection.subtitle = gv('comp-subtitle');
+    data.competencies = lines('comp-items');
+
+    data.contact.sectionLabel = gv('contact-label');
+    data.contact.title        = gv('contact-title');
+    data.contact.subtitle     = gv('contact-subtitle');
+    data.contact.email        = gv('contact-email');
+    data.contact.phone        = gv('contact-phone');
+
+    data.footer.name      = gv('footer-name');
+    data.footer.title     = gv('footer-title-input');
+    data.footer.copyright = gv('footer-copyright');
+
+    try {
+        const res = await fetch(`${API_BASE}/api/data`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+            body: JSON.stringify(data)
         });
-
-        try {
-            const res = await fetch(`${API_BASE}/api/data`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${token}`
-                },
-                body: JSON.stringify(data)
-            });
-            if (res.ok) {
-                sessionStorage.setItem('adminToken', token);
-                showToast('✅ All changes saved successfully!');
-            } else {
-                showToast('Failed to save', 'error');
-            }
-        } catch(e) {
-            showToast('Failed to save', 'error');
+        if (res.ok) {
+            showToast('Cambios guardados correctamente');
+        } else {
+            showToast('Error al guardar', 'error');
         }
+    } catch(e) {
+        showToast('Error al guardar', 'error');
     }
+}
+
+function gv(id) { const el = document.getElementById(id); return el ? el.value.trim() : ''; }
+function lines(id) { return gv(id).split('\n').map(l => l.trim()).filter(Boolean); }
+
+// ── Escape HTML ──
+function esc(str) {
+    return String(str || '').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
 </script>
 </body>
 </html>

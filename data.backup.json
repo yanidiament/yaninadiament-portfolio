@@ -1,0 +1,248 @@
+{
+  "hero": {
+    "badge": "✦ Instructional Designer · Learning Experience Designer",
+    "firstName": "Yanina",
+    "lastName": "Diament",
+    "title": "Instructional Designer · Learning Experience Designer · Learning Strategist"
+  },
+  "about": {
+    "sectionLabel": "About",
+    "sectionTitle": "My Instructional Design Philosophy",
+    "paragraphs": [
+      "I design learning experiences that translate <strong>complex knowledge into practical capability</strong>.",
+      "My work combines <strong>adult learning theory</strong>, <strong>competency-based education</strong>, <strong>active learning methodologies</strong>, <strong>instructional storytelling</strong>, and <strong>AI-enhanced workflows</strong> to create scalable learning interventions for international audiences.",
+      "These selected projects demonstrate my experience designing and developing learning interventions for <strong>higher education</strong>, <strong>corporate training</strong>, and <strong>international organizations</strong>. Across diverse contexts, I have transformed complex subject matter into engaging learning experiences through curriculum development, instructional design, facilitator resources, multimedia production, and AI-enhanced workflows. This portfolio highlights competencies in <strong>learning architecture</strong>, <strong>adult learning</strong>, <strong>competency-based education</strong>, and <strong>scalable digital learning solutions</strong>."
+    ],
+    "focusLabel": "Across projects, I focus on:",
+    "focusAreas": [
+      "Learner-centered design",
+      "Measurable learning outcomes",
+      "Practical application",
+      "Collaborative learning",
+      "Inclusive facilitation",
+      "Evidence-based strategies",
+      "Scalable digital ecosystems"
+    ],
+    "experienceTags": [
+      "University Education",
+      "Corporate Learning",
+      "MOOCs",
+      "Executive Audiences",
+      "International Organizations",
+      "AI-Supported Learning Production"
+    ]
+  },
+  "expertise": [
+    { "icon": "🏗️", "title": "Learning Architecture", "description": "Structuring comprehensive learning ecosystems and scalable frameworks" },
+    { "icon": "✏️", "title": "Instructional Design", "description": "Designing engaging, evidence-based learning experiences" },
+    { "icon": "📚", "title": "Curriculum Development", "description": "Building structured curricula aligned with learning outcomes" },
+    { "icon": "🎯", "title": "Workshop Design", "description": "Creating interactive, facilitator-led learning sessions" },
+    { "icon": "🤖", "title": "AI-Enhanced Learning", "description": "Integrating AI workflows into design and learner practice" },
+    { "icon": "⚙️", "title": "LMS Implementation", "description": "Configuring and launching enterprise learning platforms" },
+    { "icon": "🧠", "title": "Adult Learning", "description": "Applying andragogy principles for professional audiences" },
+    { "icon": "📊", "title": "Competency-Based Learning", "description": "Designing learning around demonstrable skills and competencies" },
+    { "icon": "✅", "title": "Quality Assurance", "description": "Ensuring pedagogical alignment and instructional consistency" },
+    { "icon": "💡", "title": "Learning Experience Design", "description": "Crafting meaningful, user-centered learning journeys" }
+  ],
+  "projectsSection": {
+    "label": "Portfolio",
+    "title": "Selected Projects",
+    "subtitle": "A selection of projects demonstrating my experience across AI education, digital marketing, e-commerce psychology, MOOCs, and multidisciplinary learning ecosystems."
+  },
+  "projects": [
+    {
+      "number": "Example 1",
+      "title": "Educational Toolkit: Introduction to Artificial Intelligence",
+      "overview": "Developed a comprehensive educational toolkit on Artificial Intelligence, including participant materials, facilitator guides, and instructional resources for both self-directed and instructor-led learning. The project translated complex AI concepts into accessible educational experiences for diverse audiences.",
+      "roleItems": [
+        "<strong>Instructional Strategy:</strong> Designed a \"dual-track\" strategy, developing both a theoretical guide for self-study and for use in face-to-face classes and a detailed pedagogical facilitation guide for instructors.",
+        "<strong>Curriculum Development:</strong> Transformed complex theoretical concepts into active learning experiences, including group dynamics, guided reflections, and historical timeline exercises.",
+        "<strong>Facilitation Blueprint:</strong> Created structured pedagogical scripts that integrated timing, resource management (infographics and videos), and group dynamics to ensure the session objectives were met.",
+        "<strong>Content Structuring:</strong> Organized the syllabus into logical thematic blocks, ranging from early theoretical foundations to modern ethical challenges, ensuring a progressive and comprehensive understanding of the subject matter."
+      ],
+      "contributions": [
+        "Designed a dual-track instructional strategy supporting both independent learning and facilitated workshops.",
+        "Structured complex technical content into progressive learning sequences and active learning activities.",
+        "Developed facilitator guides, instructional scripts, and session plans to ensure consistent delivery.",
+        "Created educational resources that integrated reflective learning, collaborative activities, and multimedia support."
+      ],
+      "outcomes": [
+        "Developed a complete educational toolkit that enabled facilitators to confidently deliver complex AI concepts to diverse audiences.",
+        "Produced structured facilitator guides and participant materials that ensured consistency across multiple learning contexts.",
+        "Synthesized technical, historical, and ethical information into accessible, learner-centered educational resources.",
+        "Created scalable materials that support both self-directed learning and facilitated group sessions."
+      ],
+      "tools": [
+        "Facilitator Guide Development", "Instructional Writing", "AI-Assisted Content Development",
+        "Infographic Design", "Learning Activity Design", "Microsoft Office Suite"
+      ],
+      "samplesLabel": "Work Samples — Educational Toolkit Development",
+      "samplesText": "The following materials demonstrate my experience designing comprehensive educational resources that enable facilitators to deliver complex content consistently across diverse learning environments.",
+      "images": [
+        { "src": "images/image1.jpg", "alt": "Educational Toolkit Structure", "caption": "Figure 1 · Educational Toolkit Structure", "lightboxCaption": "Figure 1. Overview of the instructional toolkit illustrating the integration of participant materials, facilitator guidance, learning activities, and supporting educational resources into a unified learning system." },
+        { "src": "images/image2.jpg", "alt": "Curriculum Structure", "caption": "Figure 2 · Curriculum Structure", "lightboxCaption": "Figure 2. Modular curriculum structure demonstrating the progressive organization of complex Artificial Intelligence concepts into coherent learning sequences." },
+        { "src": "images/image3.png", "alt": "Facilitator Guide", "caption": "Figure 3 · Facilitator Guide", "lightboxCaption": "Figure 3. Facilitator guide excerpt illustrating the integration of instructional timing, group dynamics, reflective questioning, multimedia resources, and learner engagement strategies." }
+      ]
+    },
+    {
+      "number": "Example 2",
+      "title": "Learning Architecture for Digital Marketing",
+      "overview": "Developed the instructional architecture for Chegg's Social Media Marketing course, transforming complex digital marketing practices into a competency-based online learning experience. The project combined curriculum design, AI-enhanced content development, multimedia production, and authentic assessment strategies to support practical decision-making and learner engagement.",
+      "roleItems": [
+        "As the Lead Instructional Designer (contracted through LearningMate), I directed the end-to-end learning lifecycle for Chegg's digital marketing curriculum course: Social Media Marketing.",
+        "<strong>Pedagogical Alignment:</strong> Module manifests, and summative assessment architectures.",
+        "<strong>Content & Media Strategy:</strong> Owned the creation of high-impact artifacts, including AI-integrated topic videos, detailed infographics, and interactive knowledge checks.",
+        "<strong>Workflow Optimization:</strong> Designed AI structured \"proactive\" systems, including approval pipelines and evergreen content strategies, to improve team efficiency."
+      ],
+      "contributions": [
+        "Designed the instructional architecture and competency-based curriculum for a university-level digital marketing course.",
+        "Developed learning outcomes, assessment strategies, learner activities, and multimedia scripts aligned with adult learning principles.",
+        "Integrated AI-supported workflows into both instructional design and learner practice activities.",
+        "Produced implementation-ready instructional assets, including storyboards, creative briefs, assessments, Articulate Rise content, and AI-generated narration."
+      ],
+      "outcomes": [
+        "Designed a comprehensive learning architecture that translated a complex marketing workflow into a structured decision-making framework.",
+        "Produced standardized instructional documentation that enabled consistent collaboration across SMEs, multimedia designers, and production teams.",
+        "Developed reusable instructional assets that supported scalable course development and future content updates.",
+        "Created learning experiences that encouraged strategic thinking, evidence-based decision making, and practical application of complex concepts."
+      ],
+      "tools": [
+        "Microsoft Office Suite", "AI-Assisted Content Development (Gemini)", "Storyboarding & Instructional Scripting",
+        "Competency-Based Assessment Design", "Multimedia Production Workflows", "Learning Architecture Documentation",
+        "Articulate Rise 360", "ElevenLabs (AI Voice Generation)"
+      ],
+      "samplesLabel": "Work Samples — Instructional Design Practice",
+      "samplesText": "The following work samples illustrate how instructional strategy was translated into structured learning assets, production documentation, multimedia guidance, and authentic assessment activities.",
+      "images": [
+        { "src": "images/image4.png", "alt": "Module Architecture", "caption": "Figure 4 · Module Architecture", "lightboxCaption": "Figure 4. Module manifest illustrating the overall learning architecture, including the sequencing of learning outcomes, instructional activities, assessments, and learner progression." },
+        { "src": "images/image5.png", "alt": "Instructional Planning Document", "caption": "Figure 5 · Instructional Planning Document", "lightboxCaption": "Figure 5. Detailed instructional planning document demonstrating the alignment between learning objectives, instructional strategies, assessment methods, and content organization." },
+        { "src": "images/image6.png", "alt": "Creative Production Brief", "caption": "Figure 6 · Creative Production Brief", "lightboxCaption": "Figure 6. Production brief developed for the multimedia team, translating instructional requirements into clear technical specifications." },
+        { "src": "images/image7.png", "alt": "Scenario-Based Learning Activity", "caption": "Figure 7 · Scenario-Based Learning Activity", "lightboxCaption": "Figure 7. Scenario-based learning design demonstrating the use of authentic decision-making activities, structured feedback, and conversational learning techniques." },
+        { "src": "images/image8.png", "alt": "Narrative Storyboard", "caption": "Figure 8 · Narrative Storyboard", "lightboxCaption": "Figure 8. Storyboard developed to transform abstract digital marketing concepts into engaging multimedia narratives, supporting learner understanding through contextualized storytelling." }
+      ]
+    },
+    {
+      "number": "Example 3",
+      "title": "Consumer Psychology for E-Commerce: An Interactive Learning Experience",
+      "overview": "Designed and virtualized a university course on Consumer Psychology for E-commerce, transforming subject matter expert content into an engaging online learning experience. The project focused on instructional structure, multimedia planning, and learner interaction while preserving academic rigor and supporting effective knowledge transfer.",
+      "roleItems": [
+        "<strong>Pedagogical Design:</strong> Executed a comprehensive instructional design to virtualize the university course, ensuring a smooth transition from face-to-face teaching to a digital environment while maintaining strict compliance with academic standards.",
+        "<strong>Development of Instructional Scripts:</strong> Created detailed storyboards and technical scripts that served as the definitive blueprints for production, specifying all visual information, timing, and required interactions for each segment.",
+        "<strong>Interaction Conceptualization:</strong> Designed specific guidelines for integrating key visual and interactive elements, aimed at maximizing student understanding and engagement with the complex syllabus content.",
+        "<strong>LMS Preparation:</strong> Ensured that all deliverables were technically feasible and that the final product complied with all necessary packaging standards for seamless implementation in the university's LMS."
+      ],
+      "contributions": [
+        "Designed a complete online learning intervention based on expert academic content.",
+        "Structured complex concepts into progressive learning sequences supported by interactive instructional strategies.",
+        "Developed detailed production documentation, storyboards, and multimedia specifications.",
+        "Prepared implementation-ready learning resources aligned with academic standards and LMS requirements."
+      ],
+      "outcomes": [
+        "Successfully transformed expert academic content into an engaging virtual learning experience while preserving academic rigor.",
+        "Produced detailed instructional blueprints that streamlined collaboration between subject matter experts and production teams.",
+        "Structured complex interdisciplinary knowledge into a coherent learning pathway that supported analysis and critical thinking.",
+        "Delivered implementation-ready learning materials fully aligned with LMS requirements."
+      ],
+      "tools": [
+        "Instructional Storyboarding", "Learning Outcomes Mapping", "LMS Content Preparation",
+        "Multimedia Scripting", "Microsoft Office Suite", "Instructional Documentation"
+      ],
+      "samplesLabel": "Work Samples — Virtual Learning Design",
+      "samplesText": "The following artifacts demonstrate my approach to converting expert academic knowledge into structured digital learning experiences.",
+      "images": [
+        { "src": "images/image9.png", "alt": "Instructional Production Blueprint", "caption": "Figure 9 · Instructional Production Blueprint", "lightboxCaption": "Figure 9. Detailed production blueprint defining visual requirements, instructional flow, interaction logic, and technical specifications for multimedia development." },
+        { "src": "images/image10.png", "alt": "Interactive Learning Design", "caption": "Figure 10 · Interactive Learning Design", "lightboxCaption": "Figure 10. Example of instructional interaction planning, illustrating how complex theoretical concepts were transformed into learner-centered digital experiences." }
+      ]
+    },
+    {
+      "number": "Example 4",
+      "title": "Massive Open Online Courses (MOOCs)",
+      "overview": "Supported the implementation and quality assurance of large-scale online learning programs for the Inter-American Development Bank, contributing to the production of MOOCs designed for international audiences. The project combined instructional review, multimedia production, AI-supported workflows, and enterprise-level course implementation.",
+      "roleItems": [
+        "<strong>Production & Massive LMS Implementation:</strong> Managed the end-to-end layout, configuration, and launch of specialized courses on the Coursera platform, ensuring technical functionality and a seamless user experience (UX) at scale.",
+        "<strong>Curriculum Quality Assurance (QA):</strong> Conducted critical reviews and detailed corrections of instructional design proposals, ensuring pedagogical alignment, objective consistency, and the effectiveness of complex learning sequences.",
+        "<strong>Multimedia & AI Integration:</strong> Validated all multimedia assets—including graphics, animations, and videos—and utilized AI tools (e.g., Synthesia) to produce and maintain high-quality educational videos efficiently."
+      ],
+      "contributions": [
+        "Managed course implementation and configuration within the Coursera platform.",
+        "Conducted instructional quality assurance to ensure alignment between learning objectives, content, and assessments.",
+        "Reviewed multimedia assets and integrated AI-supported production tools to improve efficiency and quality.",
+        "Supported the delivery of scalable learning experiences designed for large, diverse international audiences."
+      ],
+      "outcomes": [
+        "Led the successful implementation of large-scale learning initiatives designed for international audiences.",
+        "Reviewed and refined complex educational content to ensure clarity, consistency, and pedagogical quality.",
+        "Supported the production of high-quality learning resources through structured quality assurance processes.",
+        "Contributed to the delivery of globally accessible educational programs designed for diverse professional learners."
+      ],
+      "tools": [
+        "Coursera", "Synthesia", "AI-Assisted Multimedia Production",
+        "Learning Quality Assurance", "Multimedia Review", "Microsoft Office Suite"
+      ],
+      "samplesLabel": "Work Samples — Large-Scale Learning Implementation",
+      "samplesText": "The following work samples illustrate the implementation of large-scale online learning experiences designed for international audiences.",
+      "images": [
+        { "src": "images/image11.png", "alt": "MOOC Implementation", "caption": "Figure 11 · MOOC Implementation", "lightboxCaption": "Figure 11. Enterprise-level course implementation illustrating the organization and deployment of large-scale learning experiences designed for diverse international audiences." },
+        { "src": "images/image12.png", "alt": "Learning Experience Design", "caption": "Figure 12 · Course Structure & Learner Experience", "lightboxCaption": "Figure 12. Course structure demonstrating intuitive learner navigation, logical module progression, and instructional organization optimized for large-scale online learning environments." },
+        { "src": "images/image13.png", "alt": "AI-Supported Multimedia Production", "caption": "Figure 13 · AI-Supported Multimedia Production", "lightboxCaption": "Figure 13. Multimedia production workflow illustrating the integration of AI-supported technologies to improve production efficiency while maintaining instructional quality and learner engagement." }
+      ]
+    },
+    {
+      "number": "Example 5",
+      "title": "Kepler: Multi-Disciplinary E-Learning Ecosystem",
+      "overview": "Contributed to the development of a multidisciplinary e-learning ecosystem by designing scalable instructional resources across multiple business domains. The project emphasized content consistency, learner experience, and instructional quality within a microlearning framework.",
+      "roleItems": [
+        "<strong>Pedagogical Structuring:</strong> Developed detailed teaching scripts and content architectures optimized for micro-learning, specifically designed to maximize user retention and simplify complex concepts.",
+        "<strong>Quality Assurance (QA) & Curation:</strong> Performed critical reviews and curation of all multimedia assets—including instructional videos and interactive activities—to ensure strict pedagogical alignment and high-quality learning outcomes.",
+        "<strong>UX/UI Optimization for Education:</strong> Managed the integration of interactive elements within the LMS, ensuring that learners had a frictionless experience, including accessibility guidance for document navigation."
+      ],
+      "contributions": [
+        "Designed scalable microlearning architectures for multidisciplinary professional development.",
+        "Developed instructional scripts and standardized learning resources across multiple subject areas.",
+        "Applied quality assurance processes to ensure instructional consistency and learner experience.",
+        "Supported LMS implementation and instructional optimization for digital learning environments."
+      ],
+      "outcomes": [
+        "Designed standardized learning structures that supported knowledge transfer across multiple professional disciplines.",
+        "Developed scalable instructional frameworks that ensured consistency across diverse subject areas.",
+        "Improved instructional quality through systematic content review and pedagogical quality assurance.",
+        "Created learner-centered experiences that balanced accessibility, usability, and instructional effectiveness."
+      ],
+      "tools": [
+        "Instructional Documentation", "UX Principles for Digital Learning", "Microsoft Office Suite"
+      ],
+      "samplesLabel": "Work Samples — Learning Ecosystem Design",
+      "samplesText": "The following examples demonstrate the development of scalable learning solutions across multiple professional disciplines.",
+      "images": [
+        { "src": "images/image14.png", "alt": "Learning Ecosystem Architecture", "caption": "Figure 14 · Learning Ecosystem Architecture", "lightboxCaption": "Figure 14. Multi-disciplinary learning architecture demonstrating the organization of professional development resources into a scalable and consistent educational ecosystem." },
+        { "src": "images/image15.png", "alt": "Video-Based Learning Module", "caption": "Figure 15 · Video-Based Learning Module", "lightboxCaption": "Figure 15. Learning module integrating instructional video content within the LMS, illustrating how multimedia resources were incorporated into the learning pathway." },
+        { "src": "images/image16.jpg", "alt": "Formative Knowledge Check", "caption": "Figure 16 · Formative Knowledge Check", "lightboxCaption": "Figure 16. Formative assessment embedded within the LMS to reinforce key concepts introduced in the learning module, demonstrating the integration of knowledge checks for learner reflection and immediate feedback." },
+        { "src": "images/image17.jpg", "alt": "Supplementary Learning Resource", "caption": "Figure 17 · Supplementary Learning Resource", "lightboxCaption": "Figure 17. Example of a supplementary learning resource integrated into the LMS, demonstrating how supporting materials were embedded within the learning experience to reinforce key concepts." }
+      ]
+    }
+  ],
+  "competenciesSection": {
+    "label": "Competencies",
+    "title": "Core Competencies",
+    "subtitle": "Skills demonstrated across all projects"
+  },
+  "competencies": [
+    "Learning Architecture", "Curriculum Development", "Learning Needs Analysis",
+    "Adult Learning", "Facilitation Design", "AI Integration",
+    "Multimedia Production", "Storyboarding", "Assessment Design",
+    "LMS Implementation", "Quality Assurance", "Learning Evaluation",
+    "Instructional Storytelling", "Competency-Based Learning", "UX for Learning"
+  ],
+  "contact": {
+    "sectionLabel": "Contact",
+    "title": "Let's Connect",
+    "subtitle": "I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.",
+    "email": "yanidiament@gmail.com",
+    "phone": "+54 9 11 6571-9264"
+  },
+  "footer": {
+    "name": "Yanina Diament",
+    "title": "Instructional Designer · Learning Experience Designer · Learning Strategist",
+    "copyright": "© 2026 · Designed with purpose"
+  }
+}
